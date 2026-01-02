@@ -3,912 +3,27 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Absensi Learn English - DAYAH FUTUHUL MU'ARIF AL-AZIZIYYAH</title>
+    <title>Absensi Learn English - Dayah Futuhul Mu'arif Al-Aziziyyah</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-        
-        :root {
-            --primary-color: #1a5fb4;
-            --secondary-color: #2ec27e;
-            --accent-color: #e5a50a;
-            --dark-color: #1e1e1e;
-            --light-color: #f8f8f8;
-            --glass-bg: rgba(255, 255, 255, 0.95);
-            --shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
-            --border-radius: 15px;
-        }
-        
-        body {
-            min-height: 100vh;
-            background: linear-gradient(to bottom, #0c3a6d, #1a5fb4, #2ec27e);
-            background-attachment: fixed;
-            color: #333;
-            position: relative;
-            overflow-x: hidden;
-        }
-        
-        /* Latar Belakang Pemandangan Gunung */
-        .mountain-background {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: -1;
-            overflow: hidden;
-        }
-        
-        .mountain {
-            position: absolute;
-            bottom: 0;
-            background: linear-gradient(to top, #0c3a6d, #1a5fb4, #2ec27e);
-        }
-        
-        .mountain-1 {
-            width: 300px;
-            height: 200px;
-            left: 10%;
-            border-radius: 20px 20px 0 0;
-            box-shadow: 5px 5px 20px rgba(0, 0, 0, 0.3);
-            background: linear-gradient(to top, #0a2d57, #154b8c);
-        }
-        
-        .mountain-2 {
-            width: 400px;
-            height: 280px;
-            left: 30%;
-            border-radius: 30px 30px 0 0;
-            box-shadow: 5px 5px 20px rgba(0, 0, 0, 0.3);
-            background: linear-gradient(to top, #09264a, #13457f);
-        }
-        
-        .mountain-3 {
-            width: 350px;
-            height: 240px;
-            left: 60%;
-            border-radius: 25px 25px 0 0;
-            box-shadow: 5px 5px 20px rgba(0, 0, 0, 0.3);
-            background: linear-gradient(to top, #0b2f5c, #174e92);
-        }
-        
-        .mountain-4 {
-            width: 250px;
-            height: 180px;
-            left: 80%;
-            border-radius: 15px 15px 0 0;
-            box-shadow: 5px 5px 20px rgba(0, 0, 0, 0.3);
-            background: linear-gradient(to top, #0d3470, #1956a0);
-        }
-        
-        /* Sun */
-        .sun {
-            position: absolute;
-            top: 20%;
-            right: 10%;
-            width: 80px;
-            height: 80px;
-            background: #ffcc00;
-            border-radius: 50%;
-            box-shadow: 0 0 50px #ffcc00, 0 0 100px #ffcc00;
-            animation: sunGlow 4s infinite alternate;
-        }
-        
-        @keyframes sunGlow {
-            0% { box-shadow: 0 0 50px #ffcc00, 0 0 100px #ffcc00; }
-            100% { box-shadow: 0 0 80px #ffcc00, 0 0 150px #ffcc00; }
-        }
-        
-        /* Cloud */
-        .cloud {
-            position: absolute;
-            background: rgba(255, 255, 255, 0.9);
-            border-radius: 50px;
-            animation: cloudMove 20s infinite linear;
-        }
-        
-        .cloud-1 {
-            width: 120px;
-            height: 40px;
-            top: 15%;
-            left: -20%;
-            animation-duration: 25s;
-        }
-        
-        .cloud-2 {
-            width: 160px;
-            height: 50px;
-            top: 25%;
-            left: -40%;
-            animation-duration: 30s;
-            animation-delay: 5s;
-        }
-        
-        .cloud-3 {
-            width: 100px;
-            height: 35px;
-            top: 35%;
-            left: -30%;
-            animation-duration: 20s;
-            animation-delay: 10s;
-        }
-        
-        @keyframes cloudMove {
-            0% { transform: translateX(0); }
-            100% { transform: translateX(calc(100vw + 200px)); }
-        }
-        
-        /* Trees */
-        .tree {
-            position: absolute;
-            bottom: 0;
-            width: 20px;
-            height: 60px;
-            background: #2d5a27;
-        }
-        
-        .tree-1 {
-            left: 15%;
-            height: 50px;
-            width: 15px;
-        }
-        
-        .tree-2 {
-            left: 45%;
-            height: 70px;
-            width: 18px;
-        }
-        
-        .tree-3 {
-            left: 75%;
-            height: 55px;
-            width: 16px;
-        }
-        
-        .tree::before {
-            content: '';
-            position: absolute;
-            top: -30px;
-            left: -15px;
-            width: 50px;
-            height: 50px;
-            background: #2ec27e;
-            border-radius: 50% 50% 0 0;
-            clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
-        }
-        
-        /* Login Page */
-        .login-container {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            padding: 20px;
-            backdrop-filter: blur(3px);
-        }
-        
-        .login-box {
-            background: var(--glass-bg);
-            backdrop-filter: blur(10px);
-            border-radius: var(--border-radius);
-            box-shadow: var(--shadow);
-            padding: 40px 30px;
-            width: 100%;
-            max-width: 450px;
-            text-align: center;
-            border: 1px solid rgba(255, 255, 255, 0.3);
-            position: relative;
-            z-index: 1;
-        }
-        
-        .login-logo {
-            font-size: 2.8rem;
-            color: var(--primary-color);
-            margin-bottom: 10px;
-        }
-        
-        .login-title {
-            font-size: 1.8rem;
-            color: var(--dark-color);
-            margin-bottom: 5px;
-            font-weight: 700;
-        }
-        
-        .login-subtitle {
-            color: #666;
-            margin-bottom: 30px;
-            font-size: 1rem;
-        }
-        
-        .input-group {
-            margin-bottom: 20px;
-            text-align: left;
-        }
-        
-        .input-group label {
-            display: block;
-            margin-bottom: 8px;
-            color: #555;
-            font-weight: 600;
-        }
-        
-        .input-group input {
-            width: 100%;
-            padding: 14px;
-            border: 2px solid #ddd;
-            border-radius: 8px;
-            font-size: 1rem;
-            transition: all 0.3s;
-            background: rgba(255, 255, 255, 0.9);
-        }
-        
-        .input-group input:focus {
-            border-color: var(--primary-color);
-            outline: none;
-            box-shadow: 0 0 0 3px rgba(26, 95, 180, 0.1);
-        }
-        
-        .login-btn {
-            width: 100%;
-            padding: 15px;
-            background: linear-gradient(to right, var(--primary-color), #0d4b9c);
-            color: white;
-            border: none;
-            border-radius: 8px;
-            font-size: 1.1rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s;
-            margin-top: 10px;
-        }
-        
-        .login-btn:hover {
-            background: linear-gradient(to right, #0d4b9c, var(--primary-color));
-            transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(26, 95, 180, 0.3);
-        }
-        
-        .error-message {
-            color: #e01b24;
-            margin-top: 15px;
-            padding: 10px;
-            background: rgba(224, 27, 36, 0.1);
-            border-radius: 5px;
-            display: none;
-        }
-        
-        /* Main Dashboard */
-        .dashboard {
-            display: none;
-            min-height: 100vh;
-        }
-        
-        /* Header */
-        .header {
-            background: var(--glass-bg);
-            backdrop-filter: blur(10px);
-            padding: 15px 30px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            box-shadow: var(--shadow);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
-            flex-wrap: wrap;
-            position: relative;
-            z-index: 1;
-        }
-        
-        .logo-container {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-        }
-        
-        .logo {
-            font-size: 2.5rem;
-            color: var(--primary-color);
-        }
-        
-        .logo-img {
-            width: 60px;
-            height: 60px;
-            object-fit: contain;
-        }
-        
-        .header-text h1 {
-            font-size: 1.5rem;
-            color: var(--dark-color);
-            line-height: 1.3;
-        }
-        
-        .header-text p {
-            color: #666;
-            font-size: 0.9rem;
-        }
-        
-        .datetime {
-            text-align: right;
-        }
-        
-        .date {
-            font-size: 1.2rem;
-            font-weight: 700;
-            color: var(--primary-color);
-        }
-        
-        .time {
-            font-size: 1.6rem;
-            font-weight: 700;
-            color: var(--dark-color);
-            margin-top: 5px;
-        }
-        
-        /* Main Content */
-        .main-content {
-            padding: 25px;
-            display: flex;
-            flex-direction: column;
-            gap: 25px;
-            position: relative;
-            z-index: 1;
-        }
-        
-        /* Menu Grid */
-        .menu-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-            gap: 25px;
-        }
-        
-        .menu-card {
-            background: var(--glass-bg);
-            backdrop-filter: blur(10px);
-            border-radius: var(--border-radius);
-            padding: 25px;
-            box-shadow: var(--shadow);
-            border: 1px solid rgba(255, 255, 255, 0.3);
-            text-align: center;
-            transition: all 0.3s ease;
-            cursor: pointer;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            min-height: 180px;
-            position: relative;
-            overflow: hidden;
-        }
-        
-        .menu-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 4px;
-            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
-        }
-        
-        .menu-card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
-            border-color: rgba(26, 95, 180, 0.5);
-        }
-        
-        .menu-icon {
-            font-size: 2.8rem;
-            color: var(--primary-color);
-            margin-bottom: 15px;
-        }
-        
-        .menu-title {
-            font-size: 1.4rem;
-            font-weight: 700;
-            color: var(--dark-color);
-            margin-bottom: 8px;
-        }
-        
-        .menu-desc {
-            color: #666;
-            font-size: 0.9rem;
-        }
-        
-        /* Content Area */
-        .content-area {
-            background: var(--glass-bg);
-            backdrop-filter: blur(10px);
-            border-radius: var(--border-radius);
-            padding: 25px;
-            box-shadow: var(--shadow);
-            border: 1px solid rgba(255, 255, 255, 0.3);
-            display: none;
-            position: relative;
-            z-index: 1;
-        }
-        
-        .content-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 25px;
-            padding-bottom: 15px;
-            border-bottom: 1px solid #eee;
-            flex-wrap: wrap;
-            gap: 15px;
-        }
-        
-        .content-title {
-            font-size: 1.8rem;
-            color: var(--dark-color);
-            font-weight: 700;
-        }
-        
-        .back-btn {
-            background: #f1f5f9;
-            color: #555;
-            border: none;
-            padding: 10px 20px;
-            border-radius: 8px;
-            cursor: pointer;
-            font-weight: 600;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            transition: all 0.3s;
-        }
-        
-        .back-btn:hover {
-            background: #e2e8f0;
-        }
-        
-        /* Action Buttons */
-        .action-buttons {
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-            margin-bottom: 20px;
-        }
-        
-        .btn {
-            padding: 10px 20px;
-            border: none;
-            border-radius: 8px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-        }
-        
-        .btn-primary {
-            background: linear-gradient(to right, var(--primary-color), #0d4b9c);
-            color: white;
-        }
-        
-        .btn-primary:hover {
-            background: linear-gradient(to right, #0d4b9c, var(--primary-color));
-            transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(26, 95, 180, 0.3);
-        }
-        
-        .btn-secondary {
-            background: #f1f5f9;
-            color: #555;
-        }
-        
-        .btn-secondary:hover {
-            background: #e2e8f0;
-        }
-        
-        .btn-success {
-            background: linear-gradient(to right, var(--secondary-color), #1e9c65);
-            color: white;
-        }
-        
-        .btn-success:hover {
-            background: linear-gradient(to right, #1e9c65, var(--secondary-color));
-            transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(46, 194, 126, 0.3);
-        }
-        
-        .btn-danger {
-            background: linear-gradient(to right, #e01b24, #c4171f);
-            color: white;
-        }
-        
-        .btn-danger:hover {
-            background: linear-gradient(to right, #c4171f, #e01b24);
-            transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(224, 27, 36, 0.3);
-        }
-        
-        /* Search Bar */
-        .search-container {
-            margin-bottom: 20px;
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
-        
-        .search-input {
-            flex: 1;
-            min-width: 250px;
-            padding: 12px 15px;
-            border: 2px solid #ddd;
-            border-radius: 8px;
-            font-size: 1rem;
-            transition: all 0.3s;
-            background: rgba(255, 255, 255, 0.9);
-        }
-        
-        .search-input:focus {
-            border-color: var(--primary-color);
-            outline: none;
-            box-shadow: 0 0 0 3px rgba(26, 95, 180, 0.1);
-        }
-        
-        /* Tables */
-        .table-container {
-            overflow-x: auto;
-            margin-top: 20px;
-            border-radius: 10px;
-            border: 1px solid #eee;
-            background: rgba(255, 255, 255, 0.9);
-        }
-        
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            min-width: 800px;
-        }
-        
-        th, td {
-            padding: 14px 16px;
-            text-align: left;
-            border-bottom: 1px solid #eee;
-        }
-        
-        th {
-            background-color: rgba(26, 95, 180, 0.1);
-            color: var(--primary-color);
-            font-weight: 700;
-            position: sticky;
-            top: 0;
-        }
-        
-        tr:hover {
-            background-color: rgba(26, 95, 180, 0.05);
-        }
-        
-        /* Forms */
-        .form-container {
-            background: #f9fafc;
-            padding: 25px;
-            border-radius: 10px;
-            margin-top: 20px;
-            border: 1px solid #eee;
-            display: none;
-        }
-        
-        .form-group {
-            margin-bottom: 20px;
-        }
-        
-        .form-row {
-            display: flex;
-            gap: 20px;
-            flex-wrap: wrap;
-        }
-        
-        .form-col {
-            flex: 1;
-            min-width: 250px;
-        }
-        
-        .form-group label {
-            display: block;
-            margin-bottom: 8px;
-            color: #555;
-            font-weight: 600;
-        }
-        
-        .form-control {
-            width: 100%;
-            padding: 12px;
-            border: 2px solid #ddd;
-            border-radius: 8px;
-            font-size: 1rem;
-            transition: all 0.3s;
-            background: white;
-        }
-        
-        .form-control:focus {
-            border-color: var(--primary-color);
-            outline: none;
-            box-shadow: 0 0 0 3px rgba(26, 95, 180, 0.1);
-        }
-        
-        /* Checkbox for Absensi */
-        .status-checkbox {
-            display: flex;
-            gap: 15px;
-            flex-wrap: wrap;
-        }
-        
-        .checkbox-group {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-        
-        .checkbox-group input[type="radio"] {
-            width: 18px;
-            height: 18px;
-        }
-        
-        /* Absensi Session */
-        .absensi-session {
-            background: #f1f8ff;
-            padding: 20px;
-            border-radius: 10px;
-            margin-bottom: 20px;
-            border-left: 4px solid var(--primary-color);
-        }
-        
-        .session-title {
-            font-size: 1.3rem;
-            font-weight: 700;
-            color: var(--primary-color);
-            margin-bottom: 10px;
-        }
-        
-        /* Logout Button */
-        .logout-btn {
-            position: fixed;
-            bottom: 30px;
-            right: 30px;
-            background: linear-gradient(to right, #e01b24, #c4171f);
-            color: white;
-            border: none;
-            border-radius: 50px;
-            padding: 15px 25px;
-            font-weight: 600;
-            cursor: pointer;
-            box-shadow: 0 5px 15px rgba(224, 27, 36, 0.3);
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            z-index: 100;
-            transition: all 0.3s;
-        }
-        
-        .logout-btn:hover {
-            background: linear-gradient(to right, #c4171f, #e01b24);
-            transform: translateY(-3px);
-            box-shadow: 0 8px 20px rgba(224, 27, 36, 0.4);
-        }
-        
-        /* Modal */
-        .modal {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.5);
-            z-index: 1000;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-            backdrop-filter: blur(3px);
-        }
-        
-        .modal-content {
-            background: white;
-            border-radius: 15px;
-            padding: 30px;
-            max-width: 800px;
-            width: 100%;
-            max-height: 80vh;
-            overflow-y: auto;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-        }
-        
-        .modal-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 20px;
-            padding-bottom: 15px;
-            border-bottom: 1px solid #eee;
-        }
-        
-        .modal-title {
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: var(--dark-color);
-        }
-        
-        .close-modal {
-            background: none;
-            border: none;
-            font-size: 1.8rem;
-            cursor: pointer;
-            color: #999;
-            transition: color 0.3s;
-        }
-        
-        .close-modal:hover {
-            color: #e01b24;
-        }
-        
-        /* Responsive Design */
-        @media (max-width: 992px) {
-            .header {
-                flex-direction: column;
-                align-items: flex-start;
-                gap: 15px;
-            }
-            
-            .datetime {
-                text-align: left;
-            }
-            
-            .menu-grid {
-                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-            }
-            
-            .mountain-1, .mountain-2, .mountain-3, .mountain-4 {
-                width: 200px;
-                height: 150px;
-            }
-            
-            .sun {
-                width: 60px;
-                height: 60px;
-            }
-        }
-        
-        @media (max-width: 768px) {
-            .header {
-                padding: 15px;
-            }
-            
-            .main-content {
-                padding: 15px;
-            }
-            
-            .menu-grid {
-                grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
-            }
-            
-            .menu-card {
-                padding: 20px;
-                min-height: 150px;
-            }
-            
-            .content-area {
-                padding: 20px;
-            }
-            
-            .action-buttons {
-                flex-direction: column;
-                align-items: flex-start;
-            }
-            
-            .mountain-1, .mountain-2, .mountain-3, .mountain-4 {
-                width: 150px;
-                height: 120px;
-            }
-        }
-        
-        @media (max-width: 576px) {
-            .menu-grid {
-                grid-template-columns: 1fr 1fr;
-            }
-            
-            .header-text h1 {
-                font-size: 1.3rem;
-            }
-            
-            .date {
-                font-size: 1.1rem;
-            }
-            
-            .time {
-                font-size: 1.4rem;
-            }
-            
-            .form-row {
-                flex-direction: column;
-            }
-            
-            .form-col {
-                min-width: 100%;
-            }
-            
-            .mountain-1, .mountain-2, .mountain-3, .mountain-4 {
-                width: 100px;
-                height: 80px;
-            }
-            
-            .sun {
-                width: 40px;
-                height: 40px;
-                top: 15%;
-                right: 5%;
-            }
-        }
-        
-        /* Print Styles */
-        @media print {
-            .logout-btn, .back-btn, .action-buttons, .search-container {
-                display: none !important;
-            }
-            
-            .content-area {
-                box-shadow: none;
-                border: none;
-                padding: 0;
-            }
-            
-            table {
-                min-width: auto;
-            }
-            
-            .mountain-background, .sun, .cloud, .tree {
-                display: none !important;
-            }
-            
-            body {
-                background: white !important;
-            }
-        }
-    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.4/css/jquery.dataTables.min.css">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <!-- Latar Belakang Pemandangan Gunung -->
-    <div class="mountain-background">
-        <div class="mountain mountain-1"></div>
-        <div class="mountain mountain-2"></div>
-        <div class="mountain mountain-3"></div>
-        <div class="mountain mountain-4"></div>
-        
-        <div class="sun"></div>
-        
-        <div class="cloud cloud-1"></div>
-        <div class="cloud cloud-2"></div>
-        <div class="cloud cloud-3"></div>
-        
-        <div class="tree tree-1"></div>
-        <div class="tree tree-2"></div>
-        <div class="tree tree-3"></div>
-    </div>
-    
     <!-- Login Page -->
-    <div class="login-container" id="loginPage">
+    <div id="loginPage" class="login-container">
         <div class="login-box">
-            <div class="login-logo">
-                <i class="fas fa-book-open"></i>
-            </div>
-            <h1 class="login-title">DAYAH FUTUHUL MU'ARIF AL-AZIZIYYAH</h1>
-            <p class="login-subtitle">Sistem Absensi Learn English - Bidang Pendidikan FMA</p>
+            <h1>Dayah Futuhul Mu'arif Al-Aziziyyah</h1>
+            <h2>Sistem Absensi Learn English</h2>
             
             <form id="loginForm">
-                <div class="input-group">
-                    <label for="username"><i class="fas fa-user"></i> Username</label>
+                <div class="form-group">
+                    <label for="username">Username</label>
                     <input type="text" id="username" placeholder="Masukkan username" required>
                 </div>
                 
-                <div class="input-group">
-                    <label for="password"><i class="fas fa-lock"></i> Password</label>
+                <div class="form-group">
+                    <label for="password">Password</label>
                     <input type="password" id="password" placeholder="Masukkan password" required>
                 </div>
                 
@@ -916,2268 +31,817 @@
                     <i class="fas fa-sign-in-alt"></i> Login
                 </button>
                 
-                <div class="error-message" id="errorMessage">
-                    Username atau password salah. Silakan coba lagi.
+                <div id="loginError" class="error-message">
+                    Username atau password salah!
                 </div>
             </form>
-        </div>
-    </div>
-    
-    <!-- Main Dashboard -->
-    <div class="dashboard" id="dashboard">
-        <!-- Header -->
-        <header class="header">
-            <div class="logo-container">
-                <div class="logo">
-                    <img src="" alt="Logo" class="logo-img" id="logoImg">
-                </div>
-                <div class="header-text">
-                    <h1 id="pesantrenName">DAYAH FUTUHUL MU'ARIF AL-AZIZIYYAH</h1>
-                    <p>Sistem Absensi Learn English - Bidang Pendidikan FMA</p>
-                </div>
-            </div>
             
-            <div class="datetime">
-                <div class="date" id="currentDate">Senin, 1 Januari 2024</div>
-                <div class="time" id="currentTime">00:00:00</div>
-            </div>
-        </header>
-        
-        <!-- Main Content -->
-        <main class="main-content">
-            <!-- Menu Grid -->
-            <div class="menu-grid" id="menuGrid">
-                <div class="menu-card" data-menu="dataGuru">
-                    <div class="menu-icon">
-                        <i class="fas fa-chalkboard-teacher"></i>
-                    </div>
-                    <h3 class="menu-title">Data Guru</h3>
-                    <p class="menu-desc">Kelola data pengajar English</p>
-                </div>
-                
-                <div class="menu-card" data-menu="dataSantri">
-                    <div class="menu-icon">
-                        <i class="fas fa-users"></i>
-                    </div>
-                    <h3 class="menu-title">Data Santri</h3>
-                    <p class="menu-desc">Kelola data santri peserta</p>
-                </div>
-                
-                <div class="menu-card" data-menu="dataRoom">
-                    <div class="menu-icon">
-                        <i class="fas fa-door-open"></i>
-                    </div>
-                    <h3 class="menu-title">Data Room</h3>
-                    <p class="menu-desc">Kelola ruangan belajar</p>
-                </div>
-                
-                <div class="menu-card" data-menu="absensi">
-                    <div class="menu-icon">
-                        <i class="fas fa-clipboard-check"></i>
-                    </div>
-                    <h3 class="menu-title">Absensi</h3>
-                    <p class="menu-desc">Input kehadiran santri</p>
-                </div>
-                
-                <div class="menu-card" data-menu="laporan">
-                    <div class="menu-icon">
-                        <i class="fas fa-chart-bar"></i>
-                    </div>
-                    <h3 class="menu-title">Laporan</h3>
-                    <p class="menu-desc">Laporan kehadiran santri</p>
-                </div>
-                
-                <div class="menu-card" data-menu="kelulusan">
-                    <div class="menu-icon">
-                        <i class="fas fa-graduation-cap"></i>
-                    </div>
-                    <h3 class="menu-title">Kelulusan</h3>
-                    <p class="menu-desc">Status kelulusan santri</p>
-                </div>
-                
-                <div class="menu-card" data-menu="pengaturan">
-                    <div class="menu-icon">
-                        <i class="fas fa-cogs"></i>
-                    </div>
-                    <h3 class="menu-title">Pengaturan</h3>
-                    <p class="menu-desc">Pengaturan sistem</p>
-                </div>
-            </div>
-            
-            <!-- Content Area -->
-            <div class="content-area" id="contentArea">
-                <!-- Content will be loaded here dynamically -->
-            </div>
-        </main>
-        
-        <!-- Logout Button -->
-        <button class="logout-btn" id="logoutBtn">
-            <i class="fas fa-sign-out-alt"></i> Logout
-        </button>
-    </div>
-
-    <!-- Modal for Details -->
-    <div class="modal" id="detailModal">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h3 class="modal-title" id="modalTitle">Detail Data</h3>
-                <button class="close-modal" id="closeModal">&times;</button>
-            </div>
-            <div id="modalBody">
-                <!-- Modal content will be loaded here -->
+            <div class="footer mt-20">
+                &copy; 2023 Dayah Futuhul Mu'arif Al-Aziziyyah - Bidang Pendidikan FMA
             </div>
         </div>
     </div>
 
-    <script>
-        // Login Credentials
-        const VALID_USERNAME = "bidangpendidikanfma";
-        const VALID_PASSWORD = "Englishclass";
-        
-        // DOM Elements
-        const loginPage = document.getElementById('loginPage');
-        const dashboard = document.getElementById('dashboard');
-        const loginForm = document.getElementById('loginForm');
-        const errorMessage = document.getElementById('errorMessage');
-        const logoutBtn = document.getElementById('logoutBtn');
-        const currentDate = document.getElementById('currentDate');
-        const currentTime = document.getElementById('currentTime');
-        const menuGrid = document.getElementById('menuGrid');
-        const contentArea = document.getElementById('contentArea');
-        const detailModal = document.getElementById('detailModal');
-        const closeModal = document.getElementById('closeModal');
-        const modalTitle = document.getElementById('modalTitle');
-        const modalBody = document.getElementById('modalBody');
-        const logoImg = document.getElementById('logoImg');
-        const pesantrenName = document.getElementById('pesantrenName');
-        
-        // Application State
-        let dataGuru = JSON.parse(localStorage.getItem('dataGuru')) || [
-            { id: 1, nis: "G001", nama: "Ust. Ahmad Fauzi, M.Pd", jabatan: "Kepala Pengajar", kelasMengajar: "Grammar, Speaking", alamat: "Jl. Pendidikan No. 123" },
-            { id: 2, nis: "G002", nama: "Ust. Muhammad Rizki, S.Pd", jabatan: "Pengajar", kelasMengajar: "Speaking, Writing", alamat: "Jl. Cendekia No. 45" },
-            { id: 3, nis: "G003", nama: "Ustz. Sarah Amelia, M.Pd", jabatan: "Pengajar", kelasMengajar: "Grammar, Reading", alamat: "Jl. Ilmu No. 67" }
-        ];
-        
-        let dataSantri = JSON.parse(localStorage.getItem('dataSantri')) || [
-            { id: 1, nis: "S001", nama: "Abdullah Al-Fatih", jk: "L", kelas: "Intermediate", alamat: "Jl. Santri No. 1" },
-            { id: 2, nis: "S002", nama: "Fatimah Az-Zahra", jk: "P", kelas: "Beginner", alamat: "Jl. Santri No. 2" },
-            { id: 3, nis: "S003", nama: "Muhammad Ali", jk: "L", kelas: "Advanced", alamat: "Jl. Santri No. 3" },
-            { id: 4, nis: "S004", nama: "Aisyah Khadijah", jk: "P", kelas: "Intermediate", alamat: "Jl. Santri No. 4" },
-            { id: 5, nis: "S005", nama: "Umar bin Khattab", jk: "L", kelas: "Beginner", alamat: "Jl. Santri No. 5" }
-        ];
-        
-        let dataRoom = JSON.parse(localStorage.getItem('dataRoom')) || [
-            { id: 1, kelas: "Beginner", namaGuru: "Ust. Muhammad Rizki, S.Pd", jumlahSiswa: 15, siswa: ["S002", "S005"] },
-            { id: 2, kelas: "Intermediate", namaGuru: "Ust. Ahmad Fauzi, M.Pd", jumlahSiswa: 20, siswa: ["S001", "S004"] },
-            { id: 3, kelas: "Advanced", namaGuru: "Ustz. Sarah Amelia, M.Pd", jumlahSiswa: 10, siswa: ["S003"] }
-        ];
-        
-        let dataAbsensi = JSON.parse(localStorage.getItem('dataAbsensi')) || [];
-        let dataKelulusan = JSON.parse(localStorage.getItem('dataKelulusan')) || [];
-        let pengaturan = JSON.parse(localStorage.getItem('pengaturan')) || {
-            namaPesantren: "DAYAH FUTUHUL MU'ARIF AL-AZIZIYYAH",
-            minKehadiran: 75,
-            notifikasiEmail: "tidak",
-            logo: ""
-        };
-        
-        // Initialize pengaturan
-        function initPengaturan() {
-            pesantrenName.textContent = pengaturan.namaPesantren;
-            if (pengaturan.logo) {
-                logoImg.src = pengaturan.logo;
-                logoImg.style.display = "block";
-            } else {
-                logoImg.style.display = "none";
-            }
-        }
-        
-        // Save data to localStorage
-        function saveData() {
-            localStorage.setItem('dataGuru', JSON.stringify(dataGuru));
-            localStorage.setItem('dataSantri', JSON.stringify(dataSantri));
-            localStorage.setItem('dataRoom', JSON.stringify(dataRoom));
-            localStorage.setItem('dataAbsensi', JSON.stringify(dataAbsensi));
-            localStorage.setItem('dataKelulusan', JSON.stringify(dataKelulusan));
-            localStorage.setItem('pengaturan', JSON.stringify(pengaturan));
-        }
-        
-        // Login Handler
-        loginForm.addEventListener('submit', function(e) {
-            e.preventDefault();
-            
-            const username = document.getElementById('username').value;
-            const password = document.getElementById('password').value;
-            
-            if (username === VALID_USERNAME && password === VALID_PASSWORD) {
-                // Login successful
-                loginPage.style.display = 'none';
-                dashboard.style.display = 'block';
-                updateDateTime();
-                setInterval(updateDateTime, 1000);
-                initPengaturan();
+    <!-- Main Application -->
+    <div id="app" class="hidden">
+        <div class="container">
+            <!-- Header -->
+            <header class="header">
+                <div class="logo-section">
+                    <div class="logo" id="logoContainer">
+                        <div class="logo-placeholder">
+                            <i class="fas fa-graduation-cap"></i>
+                            <div>Logo</div>
+                        </div>
+                    </div>
+                    <div class="pesantren-info">
+                        <h1>DAYAH FUTUHUL MU'ARIF AL-AZIZIYYAH</h1>
+                        <h2>Sistem Absensi Learn English</h2>
+                    </div>
+                </div>
                 
-                // Load default view (data guru)
-                loadDataGuru();
-            } else {
-                // Login failed
-                errorMessage.style.display = 'block';
-            }
-        });
-        
-        // Logout Handler
-        logoutBtn.addEventListener('click', function() {
-            if (confirm("Apakah Anda yakin ingin logout?")) {
-                dashboard.style.display = 'none';
-                loginPage.style.display = 'flex';
-                loginForm.reset();
-                errorMessage.style.display = 'none';
-            }
-        });
-        
-        // Close Modal
-        closeModal.addEventListener('click', function() {
-            detailModal.style.display = 'none';
-        });
-        
-        // Update Date and Time
-        function updateDateTime() {
-            const now = new Date();
-            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
-            const dateStr = now.toLocaleDateString('id-ID', options);
-            const timeStr = now.toLocaleTimeString('id-ID');
-            
-            currentDate.textContent = dateStr;
-            currentTime.textContent = timeStr;
-        }
-        
-        // Menu Click Handlers
-        document.querySelectorAll('.menu-card').forEach(card => {
-            card.addEventListener('click', function() {
-                const menu = this.getAttribute('data-menu');
-                menuGrid.style.display = 'none';
-                contentArea.style.display = 'block';
-                
-                switch(menu) {
-                    case 'dataGuru':
-                        loadDataGuru();
-                        break;
-                    case 'dataSantri':
-                        loadDataSantri();
-                        break;
-                    case 'dataRoom':
-                        loadDataRoom();
-                        break;
-                    case 'absensi':
-                        loadAbsensi();
-                        break;
-                    case 'laporan':
-                        loadLaporan();
-                        break;
-                    case 'kelulusan':
-                        loadKelulusan();
-                        break;
-                    case 'pengaturan':
-                        loadPengaturan();
-                        break;
-                }
-            });
-        });
-        
-        // Back to Menu
-        function backToMenu() {
-            contentArea.style.display = 'none';
-            menuGrid.style.display = 'grid';
-        }
-        
-        // 1. Data Guru Functions
-        function loadDataGuru() {
-            contentArea.innerHTML = `
-                <div class="content-header">
-                    <h2 class="content-title">Data Guru</h2>
-                    <button class="back-btn" onclick="backToMenu()">
-                        <i class="fas fa-arrow-left"></i> Kembali ke Menu
+                <div class="datetime">
+                    <span class="date" id="currentDate">Selasa, 27 Juni 2023</span>
+                    <span class="time" id="currentTime">00:00:00</span>
+                </div>
+            </header>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobileMenuBtn" class="mobile-menu-btn hidden">
+                <i class="fas fa-bars"></i> Menu
+            </button>
+
+            <!-- Mobile Overlay -->
+            <div id="mobileOverlay" class="mobile-overlay"></div>
+
+            <!-- Main Content -->
+            <div class="main-content">
+                <!-- Sidebar Navigation -->
+                <nav class="sidebar" id="sidebar">
+                    <div class="user-info">
+                        <div class="user-avatar">
+                            <i class="fas fa-user-shield"></i>
+                        </div>
+                        <div class="user-details">
+                            <h3>Bidang Pendidikan FMA</h3>
+                            <p>Administrator Sistem</p>
+                        </div>
+                    </div>
+                    
+                    <ul class="nav-menu">
+                        <li><a href="#" id="dashboardLink" class="active"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                        <li><a href="#" id="guruLink"><i class="fas fa-chalkboard-teacher"></i> Data Guru</a></li>
+                        <li><a href="#" id="santriLink"><i class="fas fa-user-graduate"></i> Data Santri</a></li>
+                        <li><a href="#" id="roomLink"><i class="fas fa-door-open"></i> Data Room</a></li>
+                        <li><a href="#" id="absensiLink"><i class="fas fa-clipboard-check"></i> Absensi</a></li>
+                        <li><a href="#" id="laporanLink"><i class="fas fa-chart-bar"></i> Laporan</a></li>
+                        <li><a href="#" id="kelulusanLink"><i class="fas fa-award"></i> Kelulusan</a></li>
+                        <li><a href="#" id="pengaturanLink"><i class="fas fa-cog"></i> Pengaturan</a></li>
+                    </ul>
+                    
+                    <button id="logoutBtn" class="logout-btn">
+                        <i class="fas fa-sign-out-alt"></i> Logout
                     </button>
-                </div>
-                
-                <div class="action-buttons">
-                    <button class="btn btn-primary" onclick="showAddGuruForm()">
-                        <i class="fas fa-plus"></i> Tambah Guru Baru
-                    </button>
-                    <button class="btn btn-success" onclick="exportData('guru')">
-                        <i class="fas fa-download"></i> Export Data
-                    </button>
-                    <button class="btn btn-secondary" onclick="cetakData('guru')">
-                        <i class="fas fa-print"></i> Cetak Data
-                    </button>
-                </div>
-                
-                <div class="search-container">
-                    <input type="text" class="search-input" id="searchGuru" placeholder="Cari berdasarkan NIS, Nama, Jabatan..." onkeyup="searchData('guru')">
-                </div>
-                
-                <div class="table-container">
-                    <table id="guruTable">
-                        <thead>
-                            <tr>
-                                <th>NIS</th>
-                                <th>Nama</th>
-                                <th>Jabatan</th>
-                                <th>Kelas Mengajar</th>
-                                <th>Alamat</th>
-                                <th>Aksi</th>
-                            </tr>
-                        </thead>
-                        <tbody id="guruTableBody">
-                            <!-- Data akan diisi oleh JavaScript -->
-                        </tbody>
-                    </table>
-                </div>
-                
-                <div id="guruFormContainer" class="form-container"></div>
-            `;
-            
-            renderGuruTable();
-        }
-        
-        function renderGuruTable() {
-            const tableBody = document.getElementById('guruTableBody');
-            let rows = '';
-            
-            dataGuru.forEach(guru => {
-                rows += `
-                    <tr>
-                        <td>${guru.nis}</td>
-                        <td>${guru.nama}</td>
-                        <td>${guru.jabatan}</td>
-                        <td>${guru.kelasMengajar}</td>
-                        <td>${guru.alamat}</td>
-                        <td>
-                            <button class="btn btn-secondary" onclick="editGuru(${guru.id})">
-                                <i class="fas fa-edit"></i> Edit
-                            </button>
-                            <button class="btn btn-danger" onclick="deleteGuru(${guru.id})">
-                                <i class="fas fa-trash"></i> Hapus
-                            </button>
-                        </td>
-                    </tr>
-                `;
-            });
-            
-            tableBody.innerHTML = rows;
-        }
-        
-        function showAddGuruForm() {
-            const container = document.getElementById('guruFormContainer');
-            container.innerHTML = `
-                <h3>Tambah Guru Baru</h3>
-                <form id="addGuruForm" onsubmit="addGuru(event)">
-                    <div class="form-row">
-                        <div class="form-col">
-                            <label for="nisGuru">NIS</label>
-                            <input type="text" id="nisGuru" class="form-control" required>
-                        </div>
-                        <div class="form-col">
-                            <label for="namaGuru">Nama Lengkap</label>
-                            <input type="text" id="namaGuru" class="form-control" required>
-                        </div>
+                </nav>
+
+                <!-- Content Area -->
+                <main class="content">
+                    <div class="content-header">
+                        <h2><i class="fas fa-tachometer-alt"></i> Dashboard</h2>
+                        <div id="breadcrumb">Dashboard</div>
                     </div>
                     
-                    <div class="form-row">
-                        <div class="form-col">
-                            <label for="jabatanGuru">Jabatan</label>
-                            <input type="text" id="jabatanGuru" class="form-control" required>
-                        </div>
-                        <div class="form-col">
-                            <label for="kelasGuru">Kelas Mengajar</label>
-                            <input type="text" id="kelasGuru" class="form-control" required>
-                        </div>
-                    </div>
-                    
-                    <div class="form-row">
-                        <div class="form-col">
-                            <label for="alamatGuru">Alamat</label>
-                            <textarea id="alamatGuru" class="form-control" rows="3" required></textarea>
-                        </div>
-                    </div>
-                    
-                    <div style="margin-top: 20px;">
-                        <button type="submit" class="btn btn-primary">Simpan Data Guru</button>
-                        <button type="button" class="btn btn-secondary" onclick="cancelForm('guru')">Batal</button>
-                    </div>
-                </form>
-            `;
-            container.style.display = 'block';
-        }
-        
-        function addGuru(e) {
-            e.preventDefault();
-            
-            const newId = dataGuru.length > 0 ? Math.max(...dataGuru.map(g => g.id)) + 1 : 1;
-            
-            const guru = {
-                id: newId,
-                nis: document.getElementById('nisGuru').value,
-                nama: document.getElementById('namaGuru').value,
-                jabatan: document.getElementById('jabatanGuru').value,
-                kelasMengajar: document.getElementById('kelasGuru').value,
-                alamat: document.getElementById('alamatGuru').value
-            };
-            
-            dataGuru.push(guru);
-            saveData();
-            alert('Data guru berhasil ditambahkan!');
-            
-            document.getElementById('guruFormContainer').style.display = 'none';
-            renderGuruTable();
-        }
-        
-        function editGuru(id) {
-            const guru = dataGuru.find(g => g.id === id);
-            if (!guru) return;
-            
-            const container = document.getElementById('guruFormContainer');
-            container.innerHTML = `
-                <h3>Edit Data Guru</h3>
-                <form id="editGuruForm" onsubmit="updateGuru(event, ${id})">
-                    <div class="form-row">
-                        <div class="form-col">
-                            <label for="editNisGuru">NIS</label>
-                            <input type="text" id="editNisGuru" class="form-control" value="${guru.nis}" required>
-                        </div>
-                        <div class="form-col">
-                            <label for="editNamaGuru">Nama Lengkap</label>
-                            <input type="text" id="editNamaGuru" class="form-control" value="${guru.nama}" required>
-                        </div>
-                    </div>
-                    
-                    <div class="form-row">
-                        <div class="form-col">
-                            <label for="editJabatanGuru">Jabatan</label>
-                            <input type="text" id="editJabatanGuru" class="form-control" value="${guru.jabatan}" required>
-                        </div>
-                        <div class="form-col">
-                            <label for="editKelasGuru">Kelas Mengajar</label>
-                            <input type="text" id="editKelasGuru" class="form-control" value="${guru.kelasMengajar}" required>
-                        </div>
-                    </div>
-                    
-                    <div class="form-row">
-                        <div class="form-col">
-                            <label for="editAlamatGuru">Alamat</label>
-                            <textarea id="editAlamatGuru" class="form-control" rows="3" required>${guru.alamat}</textarea>
-                        </div>
-                    </div>
-                    
-                    <div style="margin-top: 20px;">
-                        <button type="submit" class="btn btn-primary">Update Data Guru</button>
-                        <button type="button" class="btn btn-secondary" onclick="cancelForm('guru')">Batal</button>
-                    </div>
-                </form>
-            `;
-            container.style.display = 'block';
-        }
-        
-        function updateGuru(e, id) {
-            e.preventDefault();
-            
-            const index = dataGuru.findIndex(g => g.id === id);
-            if (index !== -1) {
-                dataGuru[index] = {
-                    id: id,
-                    nis: document.getElementById('editNisGuru').value,
-                    nama: document.getElementById('editNamaGuru').value,
-                    jabatan: document.getElementById('editJabatanGuru').value,
-                    kelasMengajar: document.getElementById('editKelasGuru').value,
-                    alamat: document.getElementById('editAlamatGuru').value
-                };
-                
-                saveData();
-                alert('Data guru berhasil diperbarui!');
-                
-                document.getElementById('guruFormContainer').style.display = 'none';
-                renderGuruTable();
-            }
-        }
-        
-        function deleteGuru(id) {
-            if (confirm('Apakah Anda yakin ingin menghapus data guru ini?')) {
-                dataGuru = dataGuru.filter(g => g.id !== id);
-                saveData();
-                alert('Data guru berhasil dihapus!');
-                renderGuruTable();
-            }
-        }
-        
-        // 2. Data Santri Functions
-        function loadDataSantri() {
-            contentArea.innerHTML = `
-                <div class="content-header">
-                    <h2 class="content-title">Data Santri</h2>
-                    <button class="back-btn" onclick="backToMenu()">
-                        <i class="fas fa-arrow-left"></i> Kembali ke Menu
-                    </button>
-                </div>
-                
-                <div class="action-buttons">
-                    <button class="btn btn-primary" onclick="showAddSantriForm()">
-                        <i class="fas fa-plus"></i> Tambah Santri Baru
-                    </button>
-                    <button class="btn btn-success" onclick="exportData('santri')">
-                        <i class="fas fa-download"></i> Export Data
-                    </button>
-                    <button class="btn btn-secondary" onclick="cetakData('santri')">
-                        <i class="fas fa-print"></i> Cetak Data
-                    </button>
-                </div>
-                
-                <div class="search-container">
-                    <input type="text" class="search-input" id="searchSantri" placeholder="Cari berdasarkan NIS, Nama, Kelas..." onkeyup="searchData('santri')">
-                </div>
-                
-                <div class="table-container">
-                    <table id="santriTable">
-                        <thead>
-                            <tr>
-                                <th>NIS</th>
-                                <th>Nama</th>
-                                <th>Jenis Kelamin</th>
-                                <th>Kelas</th>
-                                <th>Alamat</th>
-                                <th>Aksi</th>
-                            </tr>
-                        </thead>
-                        <tbody id="santriTableBody">
-                            <!-- Data akan diisi oleh JavaScript -->
-                        </tbody>
-                    </table>
-                </div>
-                
-                <div id="santriFormContainer" class="form-container"></div>
-            `;
-            
-            renderSantriTable();
-        }
-        
-        function renderSantriTable() {
-            const tableBody = document.getElementById('santriTableBody');
-            let rows = '';
-            
-            dataSantri.forEach(santri => {
-                rows += `
-                    <tr>
-                        <td>${santri.nis}</td>
-                        <td>${santri.nama}</td>
-                        <td>${santri.jk === 'L' ? 'Laki-laki' : 'Perempuan'}</td>
-                        <td>${santri.kelas}</td>
-                        <td>${santri.alamat}</td>
-                        <td>
-                            <button class="btn btn-secondary" onclick="viewDetailSantri(${santri.id})">
-                                <i class="fas fa-eye"></i> Detail
-                            </button>
-                            <button class="btn btn-secondary" onclick="editSantri(${santri.id})">
-                                <i class="fas fa-edit"></i> Edit
-                            </button>
-                            <button class="btn btn-danger" onclick="deleteSantri(${santri.id})">
-                                <i class="fas fa-trash"></i> Hapus
-                            </button>
-                        </td>
-                    </tr>
-                `;
-            });
-            
-            tableBody.innerHTML = rows;
-        }
-        
-        function showAddSantriForm() {
-            const container = document.getElementById('santriFormContainer');
-            container.innerHTML = `
-                <h3>Tambah Santri Baru</h3>
-                <form id="addSantriForm" onsubmit="addSantri(event)">
-                    <div class="form-row">
-                        <div class="form-col">
-                            <label for="nisSantri">NIS</label>
-                            <input type="text" id="nisSantri" class="form-control" required>
-                        </div>
-                        <div class="form-col">
-                            <label for="namaSantri">Nama Lengkap</label>
-                            <input type="text" id="namaSantri" class="form-control" required>
-                        </div>
-                    </div>
-                    
-                    <div class="form-row">
-                        <div class="form-col">
-                            <label for="jkSantri">Jenis Kelamin</label>
-                            <select id="jkSantri" class="form-control" required>
-                                <option value="L">Laki-laki</option>
-                                <option value="P">Perempuan</option>
-                            </select>
-                        </div>
-                        <div class="form-col">
-                            <label for="kelasSantri">Kelas</label>
-                            <select id="kelasSantri" class="form-control" required>
-                                <option value="Beginner">Beginner</option>
-                                <option value="Intermediate">Intermediate</option>
-                                <option value="Advanced">Advanced</option>
-                            </select>
-                        </div>
-                    </div>
-                    
-                    <div class="form-row">
-                        <div class="form-col">
-                            <label for="alamatSantri">Alamat</label>
-                            <textarea id="alamatSantri" class="form-control" rows="3" required></textarea>
-                        </div>
-                    </div>
-                    
-                    <div style="margin-top: 20px;">
-                        <button type="submit" class="btn btn-primary">Simpan Data Santri</button>
-                        <button type="button" class="btn btn-secondary" onclick="cancelForm('santri')">Batal</button>
-                    </div>
-                </form>
-            `;
-            container.style.display = 'block';
-        }
-        
-        function addSantri(e) {
-            e.preventDefault();
-            
-            const newId = dataSantri.length > 0 ? Math.max(...dataSantri.map(s => s.id)) + 1 : 1;
-            
-            const santri = {
-                id: newId,
-                nis: document.getElementById('nisSantri').value,
-                nama: document.getElementById('namaSantri').value,
-                jk: document.getElementById('jkSantri').value,
-                kelas: document.getElementById('kelasSantri').value,
-                alamat: document.getElementById('alamatSantri').value
-            };
-            
-            dataSantri.push(santri);
-            saveData();
-            alert('Data santri berhasil ditambahkan!');
-            
-            document.getElementById('santriFormContainer').style.display = 'none';
-            renderSantriTable();
-        }
-        
-        function viewDetailSantri(id) {
-            const santri = dataSantri.find(s => s.id === id);
-            if (!santri) return;
-            
-            modalTitle.textContent = `Detail Santri - ${santri.nama}`;
-            modalBody.innerHTML = `
-                <div style="margin-bottom: 20px;">
-                    <h4>Informasi Pribadi</h4>
-                    <p><strong>NIS:</strong> ${santri.nis}</p>
-                    <p><strong>Nama:</strong> ${santri.nama}</p>
-                    <p><strong>Jenis Kelamin:</strong> ${santri.jk === 'L' ? 'Laki-laki' : 'Perempuan'}</p>
-                    <p><strong>Kelas:</strong> ${santri.kelas}</p>
-                    <p><strong>Alamat:</strong> ${santri.alamat}</p>
-                </div>
-                
-                <div>
-                    <h4>Statistik Kehadiran</h4>
-                    <p>Total Kehadiran: ${getTotalKehadiran(santri.nis)}</p>
-                    <p>Persentase Kehadiran: ${getPersentaseKehadiran(santri.nis)}%</p>
-                </div>
-                
-                <div style="margin-top: 20px;">
-                    <button class="btn btn-primary" onclick="editSantri(${id}); detailModal.style.display='none'">
-                        <i class="fas fa-edit"></i> Edit Data
-                    </button>
-                </div>
-            `;
-            
-            detailModal.style.display = 'flex';
-        }
-        
-        function getTotalKehadiran(nis) {
-            const absensiSantri = dataAbsensi.filter(a => a.nis === nis && a.status === 'Hadir');
-            return absensiSantri.length;
-        }
-        
-        function getPersentaseKehadiran(nis) {
-            const absensiSantri = dataAbsensi.filter(a => a.nis === nis);
-            const hadir = absensiSantri.filter(a => a.status === 'Hadir').length;
-            const total = absensiSantri.length;
-            
-            return total > 0 ? Math.round((hadir / total) * 100) : 0;
-        }
-        
-        function editSantri(id) {
-            const santri = dataSantri.find(s => s.id === id);
-            if (!santri) return;
-            
-            const container = document.getElementById('santriFormContainer');
-            container.innerHTML = `
-                <h3>Edit Data Santri</h3>
-                <form id="editSantriForm" onsubmit="updateSantri(event, ${id})">
-                    <div class="form-row">
-                        <div class="form-col">
-                            <label for="editNisSantri">NIS</label>
-                            <input type="text" id="editNisSantri" class="form-control" value="${santri.nis}" required>
-                        </div>
-                        <div class="form-col">
-                            <label for="editNamaSantri">Nama Lengkap</label>
-                            <input type="text" id="editNamaSantri" class="form-control" value="${santri.nama}" required>
-                        </div>
-                    </div>
-                    
-                    <div class="form-row">
-                        <div class="form-col">
-                            <label for="editJkSantri">Jenis Kelamin</label>
-                            <select id="editJkSantri" class="form-control" required>
-                                <option value="L" ${santri.jk === 'L' ? 'selected' : ''}>Laki-laki</option>
-                                <option value="P" ${santri.jk === 'P' ? 'selected' : ''}>Perempuan</option>
-                            </select>
-                        </div>
-                        <div class="form-col">
-                            <label for="editKelasSantri">Kelas</label>
-                            <select id="editKelasSantri" class="form-control" required>
-                                <option value="Beginner" ${santri.kelas === 'Beginner' ? 'selected' : ''}>Beginner</option>
-                                <option value="Intermediate" ${santri.kelas === 'Intermediate' ? 'selected' : ''}>Intermediate</option>
-                                <option value="Advanced" ${santri.kelas === 'Advanced' ? 'selected' : ''}>Advanced</option>
-                            </select>
-                        </div>
-                    </div>
-                    
-                    <div class="form-row">
-                        <div class="form-col">
-                            <label for="editAlamatSantri">Alamat</label>
-                            <textarea id="editAlamatSantri" class="form-control" rows="3" required>${santri.alamat}</textarea>
-                        </div>
-                    </div>
-                    
-                    <div style="margin-top: 20px;">
-                        <button type="submit" class="btn btn-primary">Update Data Santri</button>
-                        <button type="button" class="btn btn-secondary" onclick="cancelForm('santri')">Batal</button>
-                    </div>
-                </form>
-            `;
-            container.style.display = 'block';
-            detailModal.style.display = 'none';
-        }
-        
-        function updateSantri(e, id) {
-            e.preventDefault();
-            
-            const index = dataSantri.findIndex(s => s.id === id);
-            if (index !== -1) {
-                dataSantri[index] = {
-                    id: id,
-                    nis: document.getElementById('editNisSantri').value,
-                    nama: document.getElementById('editNamaSantri').value,
-                    jk: document.getElementById('editJkSantri').value,
-                    kelas: document.getElementById('editKelasSantri').value,
-                    alamat: document.getElementById('editAlamatSantri').value
-                };
-                
-                saveData();
-                alert('Data santri berhasil diperbarui!');
-                
-                document.getElementById('santriFormContainer').style.display = 'none';
-                renderSantriTable();
-            }
-        }
-        
-        function deleteSantri(id) {
-            if (confirm('Apakah Anda yakin ingin menghapus data santri ini?')) {
-                dataSantri = dataSantri.filter(s => s.id !== id);
-                saveData();
-                alert('Data santri berhasil dihapus!');
-                renderSantriTable();
-            }
-        }
-        
-        // 3. Data Room Functions
-        function loadDataRoom() {
-            contentArea.innerHTML = `
-                <div class="content-header">
-                    <h2 class="content-title">Data Room/Kelas</h2>
-                    <button class="back-btn" onclick="backToMenu()">
-                        <i class="fas fa-arrow-left"></i> Kembali ke Menu
-                    </button>
-                </div>
-                
-                <div class="action-buttons">
-                    <button class="btn btn-primary" onclick="showAddRoomForm()">
-                        <i class="fas fa-plus"></i> Tambah Room Baru
-                    </button>
-                    <button class="btn btn-success" onclick="exportData('room')">
-                        <i class="fas fa-download"></i> Export Data
-                    </button>
-                    <button class="btn btn-secondary" onclick="cetakData('room')">
-                        <i class="fas fa-print"></i> Cetak Data
-                    </button>
-                </div>
-                
-                <div class="search-container">
-                    <input type="text" class="search-input" id="searchRoom" placeholder="Cari berdasarkan Kelas, Nama Guru..." onkeyup="searchData('room')">
-                </div>
-                
-                <div class="table-container">
-                    <table id="roomTable">
-                        <thead>
-                            <tr>
-                                <th>Kelas</th>
-                                <th>Nama Guru</th>
-                                <th>Jumlah Siswa</th>
-                                <th>Aksi</th>
-                            </tr>
-                        </thead>
-                        <tbody id="roomTableBody">
-                            <!-- Data akan diisi oleh JavaScript -->
-                        </tbody>
-                    </table>
-                </div>
-                
-                <div id="roomFormContainer" class="form-container"></div>
-            `;
-            
-            renderRoomTable();
-        }
-        
-        function renderRoomTable() {
-            const tableBody = document.getElementById('roomTableBody');
-            let rows = '';
-            
-            dataRoom.forEach(room => {
-                rows += `
-                    <tr>
-                        <td>${room.kelas}</td>
-                        <td>${room.namaGuru}</td>
-                        <td>${room.jumlahSiswa}</td>
-                        <td>
-                            <button class="btn btn-secondary" onclick="viewDetailRoom(${room.id})">
-                                <i class="fas fa-eye"></i> Detail
-                            </button>
-                            <button class="btn btn-secondary" onclick="editRoom(${room.id})">
-                                <i class="fas fa-edit"></i> Edit
-                            </button>
-                            <button class="btn btn-danger" onclick="deleteRoom(${room.id})">
-                                <i class="fas fa-trash"></i> Hapus
-                            </button>
-                        </td>
-                    </tr>
-                `;
-            });
-            
-            tableBody.innerHTML = rows;
-        }
-        
-        function showAddRoomForm() {
-            // Buat opsi guru
-            let guruOptions = '<option value="">Pilih Guru</option>';
-            dataGuru.forEach(guru => {
-                guruOptions += `<option value="${guru.nama}">${guru.nama}</option>`;
-            });
-            
-            const container = document.getElementById('roomFormContainer');
-            container.innerHTML = `
-                <h3>Tambah Room/Kelas Baru</h3>
-                <form id="addRoomForm" onsubmit="addRoom(event)">
-                    <div class="form-row">
-                        <div class="form-col">
-                            <label for="kelasRoom">Kelas</label>
-                            <select id="kelasRoom" class="form-control" required>
-                                <option value="Beginner">Beginner</option>
-                                <option value="Intermediate">Intermediate</option>
-                                <option value="Advanced">Advanced</option>
-                            </select>
-                        </div>
-                        <div class="form-col">
-                            <label for="guruRoom">Nama Guru</label>
-                            <select id="guruRoom" class="form-control" required>
-                                ${guruOptions}
-                            </select>
-                        </div>
-                    </div>
-                    
-                    <div class="form-row">
-                        <div class="form-col">
-                            <label for="jumlahRoom">Jumlah Siswa</label>
-                            <input type="number" id="jumlahRoom" class="form-control" min="1" max="50" required>
-                        </div>
-                    </div>
-                    
-                    <div style="margin-top: 20px;">
-                        <button type="submit" class="btn btn-primary">Simpan Data Room</button>
-                        <button type="button" class="btn btn-secondary" onclick="cancelForm('room')">Batal</button>
-                    </div>
-                </form>
-            `;
-            container.style.display = 'block';
-        }
-        
-        function addRoom(e) {
-            e.preventDefault();
-            
-            const newId = dataRoom.length > 0 ? Math.max(...dataRoom.map(r => r.id)) + 1 : 1;
-            
-            const room = {
-                id: newId,
-                kelas: document.getElementById('kelasRoom').value,
-                namaGuru: document.getElementById('guruRoom').value,
-                jumlahSiswa: parseInt(document.getElementById('jumlahRoom').value),
-                siswa: []
-            };
-            
-            dataRoom.push(room);
-            saveData();
-            alert('Data room berhasil ditambahkan!');
-            
-            document.getElementById('roomFormContainer').style.display = 'none';
-            renderRoomTable();
-        }
-        
-        function viewDetailRoom(id) {
-            const room = dataRoom.find(r => r.id === id);
-            if (!room) return;
-            
-            // Dapatkan data santri yang ada di room ini
-            const santriDiRoom = dataSantri.filter(s => room.siswa.includes(s.nis));
-            
-            // Dapatkan santri yang belum ada di room
-            const santriBelumDiRoom = dataSantri.filter(s => !room.siswa.includes(s.nis) && s.kelas === room.kelas);
-            
-            let santriRows = '';
-            santriDiRoom.forEach(santri => {
-                santriRows += `
-                    <tr>
-                        <td>${santri.nis}</td>
-                        <td>${santri.nama}</td>
-                        <td>
-                            <button class="btn btn-danger btn-sm" onclick="removeSantriFromRoom(${id}, '${santri.nis}')">
-                                <i class="fas fa-times"></i> Hapus
-                            </button>
-                        </td>
-                    </tr>
-                `;
-            });
-            
-            let santriOptions = '<option value="">Pilih Santri</option>';
-            santriBelumDiRoom.forEach(santri => {
-                santriOptions += `<option value="${santri.nis}">${santri.nis} - ${santri.nama}</option>`;
-            });
-            
-            modalTitle.textContent = `Detail Room - ${room.kelas}`;
-            modalBody.innerHTML = `
-                <div style="margin-bottom: 20px;">
-                    <h4>Informasi Room</h4>
-                    <p><strong>Kelas:</strong> ${room.kelas}</p>
-                    <p><strong>Nama Guru:</strong> ${room.namaGuru}</p>
-                    <p><strong>Jumlah Siswa:</strong> ${room.jumlahSiswa}</p>
-                    <p><strong>Siswa Terdaftar:</strong> ${room.siswa.length}</p>
-                </div>
-                
-                <div>
-                    <h4>Daftar Siswa</h4>
-                    <table class="table" style="width: 100%; margin-bottom: 20px;">
-                        <thead>
-                            <tr>
-                                <th>NIS</th>
-                                <th>Nama</th>
-                                <th>Aksi</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            ${santriRows}
-                        </tbody>
-                    </table>
-                </div>
-                
-                <div>
-                    <h4>Tambah Siswa ke Room</h4>
-                    <div class="form-row">
-                        <div class="form-col">
-                            <select id="selectSantriForRoom" class="form-control">
-                                ${santriOptions}
-                            </select>
-                        </div>
-                        <div class="form-col">
-                            <button class="btn btn-primary" onclick="addSantriToRoom(${id})">
-                                <i class="fas fa-plus"></i> Tambah Siswa
-                            </button>
-                        </div>
-                    </div>
-                </div>
-                
-                <div style="margin-top: 20px;">
-                    <button class="btn btn-primary" onclick="editRoom(${id}); detailModal.style.display='none'">
-                        <i class="fas fa-edit"></i> Edit Data Room
-                    </button>
-                </div>
-            `;
-            
-            detailModal.style.display = 'flex';
-        }
-        
-        function addSantriToRoom(roomId) {
-            const select = document.getElementById('selectSantriForRoom');
-            const nis = select.value;
-            
-            if (!nis) {
-                alert('Pilih santri terlebih dahulu!');
-                return;
-            }
-            
-            const room = dataRoom.find(r => r.id === roomId);
-            if (!room) return;
-            
-            // Cek apakah santri sudah ada di room
-            if (room.siswa.includes(nis)) {
-                alert('Santri sudah terdaftar di room ini!');
-                return;
-            }
-            
-            // Cek kapasitas room
-            if (room.siswa.length >= room.jumlahSiswa) {
-                alert('Room sudah penuh! Tidak bisa menambah siswa baru.');
-                return;
-            }
-            
-            room.siswa.push(nis);
-            saveData();
-            alert('Santri berhasil ditambahkan ke room!');
-            viewDetailRoom(roomId);
-        }
-        
-        function removeSantriFromRoom(roomId, nis) {
-            const room = dataRoom.find(r => r.id === roomId);
-            if (!room) return;
-            
-            if (confirm(`Apakah Anda yakin ingin menghapus santri ${nis} dari room ini?`)) {
-                room.siswa = room.siswa.filter(s => s !== nis);
-                saveData();
-                alert('Santri berhasil dihapus dari room!');
-                viewDetailRoom(roomId);
-            }
-        }
-        
-        function editRoom(id) {
-            const room = dataRoom.find(r => r.id === id);
-            if (!room) return;
-            
-            // Buat opsi guru
-            let guruOptions = '';
-            dataGuru.forEach(guru => {
-                guruOptions += `<option value="${guru.nama}" ${guru.nama === room.namaGuru ? 'selected' : ''}>${guru.nama}</option>`;
-            });
-            
-            const container = document.getElementById('roomFormContainer');
-            container.innerHTML = `
-                <h3>Edit Data Room</h3>
-                <form id="editRoomForm" onsubmit="updateRoom(event, ${id})">
-                    <div class="form-row">
-                        <div class="form-col">
-                            <label for="editKelasRoom">Kelas</label>
-                            <select id="editKelasRoom" class="form-control" required>
-                                <option value="Beginner" ${room.kelas === 'Beginner' ? 'selected' : ''}>Beginner</option>
-                                <option value="Intermediate" ${room.kelas === 'Intermediate' ? 'selected' : ''}>Intermediate</option>
-                                <option value="Advanced" ${room.kelas === 'Advanced' ? 'selected' : ''}>Advanced</option>
-                            </select>
-                        </div>
-                        <div class="form-col">
-                            <label for="editGuruRoom">Nama Guru</label>
-                            <select id="editGuruRoom" class="form-control" required>
-                                ${guruOptions}
-                            </select>
-                        </div>
-                    </div>
-                    
-                    <div class="form-row">
-                        <div class="form-col">
-                            <label for="editJumlahRoom">Jumlah Siswa</label>
-                            <input type="number" id="editJumlahRoom" class="form-control" value="${room.jumlahSiswa}" min="1" max="50" required>
-                        </div>
-                    </div>
-                    
-                    <div style="margin-top: 20px;">
-                        <button type="submit" class="btn btn-primary">Update Data Room</button>
-                        <button type="button" class="btn btn-secondary" onclick="cancelForm('room')">Batal</button>
-                    </div>
-                </form>
-            `;
-            container.style.display = 'block';
-            detailModal.style.display = 'none';
-        }
-        
-        function updateRoom(e, id) {
-            e.preventDefault();
-            
-            const index = dataRoom.findIndex(r => r.id === id);
-            if (index !== -1) {
-                const jumlahSiswaBaru = parseInt(document.getElementById('editJumlahRoom').value);
-                
-                // Jika kapasitas dikurangi, periksa apakah ada siswa yang perlu dikeluarkan
-                if (jumlahSiswaBaru < dataRoom[index].siswa.length) {
-                    if (!confirm(`Kapasitas dikurangi dari ${dataRoom[index].jumlahSiswa} menjadi ${jumlahSiswaBaru}. Beberapa siswa mungkin akan dikeluarkan dari room. Lanjutkan?`)) {
-                        return;
-                    }
-                    
-                    // Kurangi jumlah siswa jika melebihi kapasitas baru
-                    dataRoom[index].siswa = dataRoom[index].siswa.slice(0, jumlahSiswaBaru);
-                }
-                
-                dataRoom[index] = {
-                    id: id,
-                    kelas: document.getElementById('editKelasRoom').value,
-                    namaGuru: document.getElementById('editGuruRoom').value,
-                    jumlahSiswa: jumlahSiswaBaru,
-                    siswa: dataRoom[index].siswa
-                };
-                
-                saveData();
-                alert('Data room berhasil diperbarui!');
-                
-                document.getElementById('roomFormContainer').style.display = 'none';
-                renderRoomTable();
-            }
-        }
-        
-        function deleteRoom(id) {
-            if (confirm('Apakah Anda yakin ingin menghapus data room ini?')) {
-                dataRoom = dataRoom.filter(r => r.id !== id);
-                saveData();
-                alert('Data room berhasil dihapus!');
-                renderRoomTable();
-            }
-        }
-        
-        // 4. Absensi Functions
-        function loadAbsensi() {
-            const today = new Date().toISOString().split('T')[0];
-            
-            contentArea.innerHTML = `
-                <div class="content-header">
-                    <h2 class="content-title">Absensi Santri</h2>
-                    <button class="back-btn" onclick="backToMenu()">
-                        <i class="fas fa-arrow-left"></i> Kembali ke Menu
-                    </button>
-                </div>
-                
-                <div class="action-buttons">
-                    <button class="btn btn-success" onclick="exportData('absensi')">
-                        <i class="fas fa-download"></i> Export Data
-                    </button>
-                    <button class="btn btn-secondary" onclick="cetakData('absensi')">
-                        <i class="fas fa-print"></i> Cetak Data
-                    </button>
-                </div>
-                
-                <div class="search-container">
-                    <input type="text" class="search-input" id="searchAbsensi" placeholder="Cari berdasarkan NIS, Nama, Kelas..." onkeyup="searchData('absensi')">
-                    <input type="date" class="search-input" id="filterTanggalAbsensi" value="${today}" onchange="filterAbsensiByDate()">
-                    <select class="search-input" id="filterSesiAbsensi" onchange="filterAbsensiBySession()">
-                        <option value="all">Semua Sesi</option>
-                        <option value="pagi">Pagi (08:00 WIB)</option>
-                        <option value="malam">Malam (20:00 WIB)</option>
-                    </select>
-                </div>
-                
-                <div class="absensi-session">
-                    <h3 class="session-title">Sesi Pagi (08:00 WIB)</h3>
-                    <div class="table-container">
-                        <table id="absensiPagiTable">
-                            <thead>
-                                <tr>
-                                    <th>NIS</th>
-                                    <th>Nama</th>
-                                    <th>Kelas</th>
-                                    <th>Hadir</th>
-                                    <th>Izin</th>
-                                    <th>Sakit</th>
-                                    <th>Alpa</th>
-                                    <th>Aksi</th>
-                                </tr>
-                            </thead>
-                            <tbody id="absensiPagiTableBody">
-                                <!-- Data akan diisi oleh JavaScript -->
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-                
-                <div class="absensi-session">
-                    <h3 class="session-title">Sesi Malam (20:00 WIB)</h3>
-                    <div class="table-container">
-                        <table id="absensiMalamTable">
-                            <thead>
-                                <tr>
-                                    <th>NIS</th>
-                                    <th>Nama</th>
-                                    <th>Kelas</th>
-                                    <th>Hadir</th>
-                                    <th>Izin</th>
-                                    <th>Sakit</th>
-                                    <th>Alpa</th>
-                                    <th>Aksi</th>
-                                </tr>
-                            </thead>
-                            <tbody id="absensiMalamTableBody">
-                                <!-- Data akan diisi oleh JavaScript -->
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-                
-                <div style="margin-top: 30px;">
-                    <button class="btn btn-primary" onclick="simpanSemuaAbsensi()">
-                        <i class="fas fa-save"></i> Simpan Semua Absensi
-                    </button>
-                </div>
-            `;
-            
-            renderAbsensiTables(today);
-        }
-        
-        function renderAbsensiTables(tanggal) {
-            // Filter santri berdasarkan kelas untuk memudahkan
-            const santriByClass = {
-                'Beginner': dataSantri.filter(s => s.kelas === 'Beginner'),
-                'Intermediate': dataSantri.filter(s => s.kelas === 'Intermediate'),
-                'Advanced': dataSantri.filter(s => s.kelas === 'Advanced')
-            };
-            
-            // Render sesi pagi
-            const pagiTableBody = document.getElementById('absensiPagiTableBody');
-            let pagiRows = '';
-            
-            // Render sesi malam
-            const malamTableBody = document.getElementById('absensiMalamTableBody');
-            let malamRows = '';
-            
-            // Buat daftar absensi untuk hari ini
-            ['Beginner', 'Intermediate', 'Advanced'].forEach(kelas => {
-                santriByClass[kelas].forEach(santri => {
-                    // Cek apakah sudah ada absensi untuk santri ini hari ini
-                    const absensiPagiHariIni = dataAbsensi.find(a => 
-                        a.nis === santri.nis && 
-                        a.tanggal === tanggal && 
-                        a.sesi === 'pagi'
-                    );
-                    
-                    const absensiMalamHariIni = dataAbsensi.find(a => 
-                        a.nis === santri.nis && 
-                        a.tanggal === tanggal && 
-                        a.sesi === 'malam'
-                    );
-                    
-                    // Baris untuk sesi pagi
-                    pagiRows += `
-                        <tr>
-                            <td>${santri.nis}</td>
-                            <td>${santri.nama}</td>
-                            <td>${santri.kelas}</td>
-                            <td>
-                                <input type="radio" name="status_pagi_${santri.nis}" value="Hadir" ${absensiPagiHariIni?.status === 'Hadir' ? 'checked' : ''}>
-                            </td>
-                            <td>
-                                <input type="radio" name="status_pagi_${santri.nis}" value="Izin" ${absensiPagiHariIni?.status === 'Izin' ? 'checked' : ''}>
-                            </td>
-                            <td>
-                                <input type="radio" name="status_pagi_${santri.nis}" value="Sakit" ${absensiPagiHariIni?.status === 'Sakit' ? 'checked' : ''}>
-                            </td>
-                            <td>
-                                <input type="radio" name="status_pagi_${santri.nis}" value="Alpa" ${absensiPagiHariIni?.status === 'Alpa' ? 'checked' : ''}>
-                            </td>
-                            <td>
-                                <button class="btn btn-secondary btn-sm" onclick="simpanAbsensiIndividu('${santri.nis}', 'pagi', '${tanggal}')">
-                                    <i class="fas fa-save"></i> Simpan
-                                </button>
-                            </td>
-                        </tr>
-                    `;
-                    
-                    // Baris untuk sesi malam
-                    malamRows += `
-                        <tr>
-                            <td>${santri.nis}</td>
-                            <td>${santri.nama}</td>
-                            <td>${santri.kelas}</td>
-                            <td>
-                                <input type="radio" name="status_malam_${santri.nis}" value="Hadir" ${absensiMalamHariIni?.status === 'Hadir' ? 'checked' : ''}>
-                            </td>
-                            <td>
-                                <input type="radio" name="status_malam_${santri.nis}" value="Izin" ${absensiMalamHariIni?.status === 'Izin' ? 'checked' : ''}>
-                            </td>
-                            <td>
-                                <input type="radio" name="status_malam_${santri.nis}" value="Sakit" ${absensiMalamHariIni?.status === 'Sakit' ? 'checked' : ''}>
-                            </td>
-                            <td>
-                                <input type="radio" name="status_malam_${santri.nis}" value="Alpa" ${absensiMalamHariIni?.status === 'Alpa' ? 'checked' : ''}>
-                            </td>
-                            <td>
-                                <button class="btn btn-secondary btn-sm" onclick="simpanAbsensiIndividu('${santri.nis}', 'malam', '${tanggal}')">
-                                    <i class="fas fa-save"></i> Simpan
-                                </button>
-                            </td>
-                        </tr>
-                    `;
-                });
-            });
-            
-            pagiTableBody.innerHTML = pagiRows;
-            malamTableBody.innerHTML = malamRows;
-        }
-        
-        function simpanAbsensiIndividu(nis, sesi, tanggal) {
-            const radioName = `status_${sesi}_${nis}`;
-            const selectedStatus = document.querySelector(`input[name="${radioName}"]:checked`);
-            
-            if (!selectedStatus) {
-                alert('Pilih status kehadiran terlebih dahulu!');
-                return;
-            }
-            
-            const status = selectedStatus.value;
-            
-            // Cek apakah sudah ada absensi untuk nis, tanggal, dan sesi ini
-            const existingIndex = dataAbsensi.findIndex(a => 
-                a.nis === nis && 
-                a.tanggal === tanggal && 
-                a.sesi === sesi
-            );
-            
-            const santri = dataSantri.find(s => s.nis === nis);
-            
-            if (existingIndex !== -1) {
-                // Update absensi yang sudah ada
-                dataAbsensi[existingIndex].status = status;
-                dataAbsensi[existingIndex].updatedAt = new Date().toISOString();
-            } else {
-                // Buat absensi baru
-                const newId = dataAbsensi.length > 0 ? Math.max(...dataAbsensi.map(a => a.id)) + 1 : 1;
-                
-                dataAbsensi.push({
-                    id: newId,
-                    nis: nis,
-                    nama: santri ? santri.nama : 'Tidak Diketahui',
-                    kelas: santri ? santri.kelas : 'Tidak Diketahui',
-                    tanggal: tanggal,
-                    sesi: sesi,
-                    status: status,
-                    createdAt: new Date().toISOString(),
-                    updatedAt: new Date().toISOString()
-                });
-            }
-            
-            saveData();
-            alert(`Absensi ${sesi} untuk ${nis} berhasil disimpan!`);
-        }
-        
-        function simpanSemuaAbsensi() {
-            const tanggal = document.getElementById('filterTanggalAbsensi').value;
-            let count = 0;
-            
-            // Simpan semua absensi pagi
-            dataSantri.forEach(santri => {
-                const radioNamePagi = `status_pagi_${santri.nis}`;
-                const selectedStatusPagi = document.querySelector(`input[name="${radioNamePagi}"]:checked`);
-                
-                if (selectedStatusPagi) {
-                    simpanAbsensiIndividu(santri.nis, 'pagi', tanggal);
-                    count++;
-                }
-            });
-            
-            // Simpan semua absensi malam
-            dataSantri.forEach(santri => {
-                const radioNameMalam = `status_malam_${santri.nis}`;
-                const selectedStatusMalam = document.querySelector(`input[name="${radioNameMalam}"]:checked`);
-                
-                if (selectedStatusMalam) {
-                    simpanAbsensiIndividu(santri.nis, 'malam', tanggal);
-                    count++;
-                }
-            });
-            
-            alert(`Total ${count} absensi berhasil disimpan!`);
-        }
-        
-        function filterAbsensiByDate() {
-            const tanggal = document.getElementById('filterTanggalAbsensi').value;
-            renderAbsensiTables(tanggal);
-        }
-        
-        function filterAbsensiBySession() {
-            // Implementasi filter berdasarkan sesi
-            const sesi = document.getElementById('filterSesiAbsensi').value;
-            // Filter akan diterapkan saat menampilkan tabel
-        }
-        
-        // 5. Laporan Functions
-        function loadLaporan() {
-            contentArea.innerHTML = `
-                <div class="content-header">
-                    <h2 class="content-title">Laporan Absensi</h2>
-                    <button class="back-btn" onclick="backToMenu()">
-                        <i class="fas fa-arrow-left"></i> Kembali ke Menu
-                    </button>
-                </div>
-                
-                <div class="action-buttons">
-                    <button class="btn btn-success" onclick="exportData('laporan')">
-                        <i class="fas fa-download"></i> Export Laporan
-                    </button>
-                    <button class="btn btn-secondary" onclick="cetakData('laporan')">
-                        <i class="fas fa-print"></i> Cetak Laporan
-                    </button>
-                </div>
-                
-                <div class="search-container">
-                    <input type="month" class="search-input" id="filterBulanLaporan" value="${new Date().toISOString().slice(0,7)}" onchange="generateLaporan()">
-                    <select class="search-input" id="filterKelasLaporan" onchange="generateLaporan()">
-                        <option value="all">Semua Kelas</option>
-                        <option value="Beginner">Beginner</option>
-                        <option value="Intermediate">Intermediate</option>
-                        <option value="Advanced">Advanced</option>
-                    </select>
-                    <input type="text" class="search-input" id="searchLaporan" placeholder="Cari berdasarkan NIS, Nama..." onkeyup="searchData('laporan')">
-                </div>
-                
-                <div class="table-container">
-                    <table id="laporanTable">
-                        <thead>
-                            <tr>
-                                <th>NIS</th>
-                                <th>Nama</th>
-                                <th>Kelas</th>
-                                <th>Total Hadir</th>
-                                <th>Total Izin</th>
-                                <th>Total Sakit</th>
-                                <th>Total Alpa</th>
-                                <th>Persentase</th>
-                                <th>Status</th>
-                            </tr>
-                        </thead>
-                        <tbody id="laporanTableBody">
-                            <!-- Data akan diisi oleh JavaScript -->
-                        </tbody>
-                    </table>
-                </div>
-                
-                <div id="statistikContainer" style="margin-top: 30px;">
-                    <h3>Statistik Absensi</h3>
-                    <div id="statistikChart" style="height: 300px; background: rgba(255, 255, 255, 0.9); border-radius: 10px; padding: 20px; display: flex; align-items: flex-end; gap: 20px; border: 1px solid #eee;">
-                        <!-- Chart akan diisi oleh JavaScript -->
-                    </div>
-                </div>
-            `;
-            
-            generateLaporan();
-        }
-        
-        function generateLaporan() {
-            const filterBulan = document.getElementById('filterBulanLaporan').value;
-            const filterKelas = document.getElementById('filterKelasLaporan').value;
-            const [tahun, bulan] = filterBulan.split('-');
-            
-            const tableBody = document.getElementById('laporanTableBody');
-            let rows = '';
-            
-            // Filter santri berdasarkan kelas
-            let santriFiltered = dataSantri;
-            if (filterKelas !== 'all') {
-                santriFiltered = dataSantri.filter(s => s.kelas === filterKelas);
-            }
-            
-            // Statistik global
-            let totalHadir = 0;
-            let totalIzin = 0;
-            let totalSakit = 0;
-            let totalAlpa = 0;
-            
-            santriFiltered.forEach(santri => {
-                // Filter absensi berdasarkan santri dan bulan
-                const absensiSantri = dataAbsensi.filter(a => {
-                    if (a.nis !== santri.nis) return false;
-                    
-                    const absensiDate = new Date(a.tanggal);
-                    const absensiTahun = absensiDate.getFullYear();
-                    const absensiBulan = absensiDate.getMonth() + 1;
-                    
-                    return absensiTahun == tahun && absensiBulan == bulan;
-                });
-                
-                // Hitung per status
-                const hadir = absensiSantri.filter(a => a.status === 'Hadir').length;
-                const izin = absensiSantri.filter(a => a.status === 'Izin').length;
-                const sakit = absensiSantri.filter(a => a.status === 'Sakit').length;
-                const alpa = absensiSantri.filter(a => a.status === 'Alpa').length;
-                const total = absensiSantri.length;
-                
-                // Hitung persentase kehadiran
-                const persentase = total > 0 ? Math.round((hadir / total) * 100) : 0;
-                
-                // Tentukan status berdasarkan persentase
-                let status = '';
-                if (persentase >= 90) {
-                    status = '<span style="color: #2ec27e; font-weight: bold;">Sangat Baik</span>';
-                } else if (persentase >= 75) {
-                    status = '<span style="color: #1a5fb4; font-weight: bold;">Baik</span>';
-                } else if (persentase >= 60) {
-                    status = '<span style="color: #e5a50a; font-weight: bold;">Cukup</span>';
-                } else {
-                    status = '<span style="color: #e01b24; font-weight: bold;">Perlu Perhatian</span>';
-                }
-                
-                // Tambahkan ke statistik global
-                totalHadir += hadir;
-                totalIzin += izin;
-                totalSakit += sakit;
-                totalAlpa += alpa;
-                
-                rows += `
-                    <tr>
-                        <td>${santri.nis}</td>
-                        <td>${santri.nama}</td>
-                        <td>${santri.kelas}</td>
-                        <td>${hadir}</td>
-                        <td>${izin}</td>
-                        <td>${sakit}</td>
-                        <td>${alpa}</td>
-                        <td>${persentase}%</td>
-                        <td>${status}</td>
-                    </tr>
-                `;
-            });
-            
-            tableBody.innerHTML = rows;
-            
-            // Update chart
-            updateChart(totalHadir, totalIzin, totalSakit, totalAlpa);
-        }
-        
-        function updateChart(hadir, izin, sakit, alpa) {
-            const total = hadir + izin + sakit + alpa;
-            const maxHeight = 250; // Tinggi maksimal chart
-            
-            const chartContainer = document.getElementById('statistikChart');
-            
-            // Hitung persentase
-            const persenHadir = total > 0 ? Math.round((hadir / total) * 100) : 0;
-            const persenIzin = total > 0 ? Math.round((izin / total) * 100) : 0;
-            const persenSakit = total > 0 ? Math.round((sakit / total) * 100) : 0;
-            const persenAlpa = total > 0 ? Math.round((alpa / total) * 100) : 0;
-            
-            chartContainer.innerHTML = `
-                <div style="text-align: center; flex: 1;">
-                    <div style="background: #2ec27e; height: ${(hadir / Math.max(total, 1)) * maxHeight}px; width: 40px; margin: 0 auto; border-radius: 5px 5px 0 0;"></div>
-                    <div style="margin-top: 10px; font-weight: bold; color: #1a5fb4;">Hadir</div>
-                    <div style="color: #666;">${hadir} (${persenHadir}%)</div>
-                </div>
-                <div style="text-align: center; flex: 1;">
-                    <div style="background: #1a5fb4; height: ${(izin / Math.max(total, 1)) * maxHeight}px; width: 40px; margin: 0 auto; border-radius: 5px 5px 0 0;"></div>
-                    <div style="margin-top: 10px; font-weight: bold; color: #1a5fb4;">Izin</div>
-                    <div style="color: #666;">${izin} (${persenIzin}%)</div>
-                </div>
-                <div style="text-align: center; flex: 1;">
-                    <div style="background: #e5a50a; height: ${(sakit / Math.max(total, 1)) * maxHeight}px; width: 40px; margin: 0 auto; border-radius: 5px 5px 0 0;"></div>
-                    <div style="margin-top: 10px; font-weight: bold; color: #1a5fb4;">Sakit</div>
-                    <div style="color: #666;">${sakit} (${persenSakit}%)</div>
-                </div>
-                <div style="text-align: center; flex: 1;">
-                    <div style="background: #e01b24; height: ${(alpa / Math.max(total, 1)) * maxHeight}px; width: 40px; margin: 0 auto; border-radius: 5px 5px 0 0;"></div>
-                    <div style="margin-top: 10px; font-weight: bold; color: #1a5fb4;">Alpa</div>
-                    <div style="color: #666;">${alpa} (${persenAlpa}%)</div>
-                </div>
-            `;
-        }
-        
-        // 6. Kelulusan Functions
-        function loadKelulusan() {
-            contentArea.innerHTML = `
-                <div class="content-header">
-                    <h2 class="content-title">Data Kelulusan Santri</h2>
-                    <button class="back-btn" onclick="backToMenu()">
-                        <i class="fas fa-arrow-left"></i> Kembali ke Menu
-                    </button>
-                </div>
-                
-                <div class="action-buttons">
-                    <button class="btn btn-primary" onclick="showAddKelulusanForm()">
-                        <i class="fas fa-plus"></i> Tambah Data Kelulusan
-                    </button>
-                    <button class="btn btn-success" onclick="exportData('kelulusan')">
-                        <i class="fas fa-download"></i> Export Data
-                    </button>
-                    <button class="btn btn-secondary" onclick="cetakData('kelulusan')">
-                        <i class="fas fa-print"></i> Cetak Sertifikat
-                    </button>
-                </div>
-                
-                <div class="search-container">
-                    <input type="text" class="search-input" id="searchKelulusan" placeholder="Cari berdasarkan NIS, Nama, Generasi..." onkeyup="searchData('kelulusan')">
-                </div>
-                
-                <div class="table-container">
-                    <table id="kelulusanTable">
-                        <thead>
-                            <tr>
-                                <th>NIS</th>
-                                <th>Nama</th>
-                                <th>Alamat</th>
-                                <th>Tanggal Kelulusan</th>
-                                <th>Generasi</th>
-                                <th>Nomor Sertifikat</th>
-                                <th>Aksi</th>
-                            </tr>
-                        </thead>
-                        <tbody id="kelulusanTableBody">
-                            <!-- Data akan diisi oleh JavaScript -->
-                        </tbody>
-                    </table>
-                </div>
-                
-                <div id="kelulusanFormContainer" class="form-container"></div>
-            `;
-            
-            renderKelulusanTable();
-        }
-        
-        function renderKelulusanTable() {
-            const tableBody = document.getElementById('kelulusanTableBody');
-            let rows = '';
-            
-            dataKelulusan.forEach(kelulusan => {
-                rows += `
-                    <tr>
-                        <td>${kelulusan.nis}</td>
-                        <td>${kelulusan.nama}</td>
-                        <td>${kelulusan.alamat}</td>
-                        <td>${kelulusan.tanggalKelulusan}</td>
-                        <td>${kelulusan.generasi}</td>
-                        <td>${kelulusan.nomorSertifikat}</td>
-                        <td>
-                            <button class="btn btn-secondary" onclick="editKelulusan('${kelulusan.nis}')">
-                                <i class="fas fa-edit"></i> Edit
-                            </button>
-                            <button class="btn btn-danger" onclick="deleteKelulusan('${kelulusan.nis}')">
-                                <i class="fas fa-trash"></i> Hapus
-                            </button>
-                        </td>
-                    </tr>
-                `;
-            });
-            
-            tableBody.innerHTML = rows;
-        }
-        
-        function showAddKelulusanForm() {
-            // Buat opsi santri yang belum lulus
-            let santriOptions = '<option value="">Pilih Santri</option>';
-            dataSantri.forEach(santri => {
-                // Cek apakah santri sudah lulus
-                const sudahLulus = dataKelulusan.some(k => k.nis === santri.nis);
-                if (!sudahLulus) {
-                    santriOptions += `<option value="${santri.nis}">${santri.nis} - ${santri.nama}</option>`;
-                }
-            });
-            
-            const container = document.getElementById('kelulusanFormContainer');
-            container.innerHTML = `
-                <h3>Tambah Data Kelulusan</h3>
-                <form id="addKelulusanForm" onsubmit="addKelulusan(event)">
-                    <div class="form-row">
-                        <div class="form-col">
-                            <label for="selectSantriKelulusan">Pilih Santri</label>
-                            <select id="selectSantriKelulusan" class="form-control" required onchange="loadSantriDataForKelulusan()">
-                                ${santriOptions}
-                            </select>
-                        </div>
-                        <div class="form-col">
-                            <label for="tanggalKelulusan">Tanggal Kelulusan</label>
-                            <input type="date" id="tanggalKelulusan" class="form-control" required>
-                        </div>
-                    </div>
-                    
-                    <div class="form-row">
-                        <div class="form-col">
-                            <label for="generasiKelulusan">Generasi</label>
-                            <input type="text" id="generasiKelulusan" class="form-control" required>
-                        </div>
-                        <div class="form-col">
-                            <label for="nomorSertifikat">Nomor Sertifikat</label>
-                            <input type="text" id="nomorSertifikat" class="form-control" required>
-                        </div>
-                    </div>
-                    
-                    <div class="form-row">
-                        <div class="form-col">
-                            <label for="namaKelulusan">Nama Santri</label>
-                            <input type="text" id="namaKelulusan" class="form-control" readonly>
-                        </div>
-                        <div class="form-col">
-                            <label for="alamatKelulusan">Alamat</label>
-                            <input type="text" id="alamatKelulusan" class="form-control" readonly>
-                        </div>
-                    </div>
-                    
-                    <div style="margin-top: 20px;">
-                        <button type="submit" class="btn btn-primary">Simpan Data Kelulusan</button>
-                        <button type="button" class="btn btn-secondary" onclick="cancelForm('kelulusan')">Batal</button>
-                    </div>
-                </form>
-            `;
-            container.style.display = 'block';
-            
-            // Set tanggal default ke hari ini
-            const today = new Date().toISOString().split('T')[0];
-            document.getElementById('tanggalKelulusan').value = today;
-        }
-        
-        function loadSantriDataForKelulusan() {
-            const nis = document.getElementById('selectSantriKelulusan').value;
-            const santri = dataSantri.find(s => s.nis === nis);
-            
-            if (santri) {
-                document.getElementById('namaKelulusan').value = santri.nama;
-                document.getElementById('alamatKelulusan').value = santri.alamat;
-            } else {
-                document.getElementById('namaKelulusan').value = '';
-                document.getElementById('alamatKelulusan').value = '';
-            }
-        }
-        
-        function addKelulusan(e) {
-            e.preventDefault();
-            
-            const nis = document.getElementById('selectSantriKelulusan').value;
-            const santri = dataSantri.find(s => s.nis === nis);
-            
-            if (!santri) {
-                alert('Santri tidak ditemukan!');
-                return;
-            }
-            
-            const kelulusan = {
-                nis: nis,
-                nama: santri.nama,
-                alamat: santri.alamat,
-                tanggalKelulusan: document.getElementById('tanggalKelulusan').value,
-                generasi: document.getElementById('generasiKelulusan').value,
-                nomorSertifikat: document.getElementById('nomorSertifikat').value
-            };
-            
-            // Cek apakah sudah ada data kelulusan untuk santri ini
-            const existingIndex = dataKelulusan.findIndex(k => k.nis === nis);
-            
-            if (existingIndex !== -1) {
-                dataKelulusan[existingIndex] = kelulusan;
-            } else {
-                dataKelulusan.push(kelulusan);
-            }
-            
-            saveData();
-            alert('Data kelulusan berhasil disimpan!');
-            
-            document.getElementById('kelulusanFormContainer').style.display = 'none';
-            renderKelulusanTable();
-        }
-        
-        function editKelulusan(nis) {
-            const kelulusan = dataKelulusan.find(k => k.nis === nis);
-            if (!kelulusan) return;
-            
-            const container = document.getElementById('kelulusanFormContainer');
-            container.innerHTML = `
-                <h3>Edit Data Kelulusan</h3>
-                <form id="editKelulusanForm" onsubmit="updateKelulusan(event, '${nis}')">
-                    <div class="form-row">
-                        <div class="form-col">
-                            <label for="editNisKelulusan">NIS</label>
-                            <input type="text" id="editNisKelulusan" class="form-control" value="${kelulusan.nis}" readonly>
-                        </div>
-                        <div class="form-col">
-                            <label for="editTanggalKelulusan">Tanggal Kelulusan</label>
-                            <input type="date" id="editTanggalKelulusan" class="form-control" value="${kelulusan.tanggalKelulusan}" required>
-                        </div>
-                    </div>
-                    
-                    <div class="form-row">
-                        <div class="form-col">
-                            <label for="editGenerasiKelulusan">Generasi</label>
-                            <input type="text" id="editGenerasiKelulusan" class="form-control" value="${kelulusan.generasi}" required>
-                        </div>
-                        <div class="form-col">
-                            <label for="editNomorSertifikat">Nomor Sertifikat</label>
-                            <input type="text" id="editNomorSertifikat" class="form-control" value="${kelulusan.nomorSertifikat}" required>
-                        </div>
-                    </div>
-                    
-                    <div class="form-row">
-                        <div class="form-col">
-                            <label for="editNamaKelulusan">Nama Santri</label>
-                            <input type="text" id="editNamaKelulusan" class="form-control" value="${kelulusan.nama}" readonly>
-                        </div>
-                        <div class="form-col">
-                            <label for="editAlamatKelulusan">Alamat</label>
-                            <input type="text" id="editAlamatKelulusan" class="form-control" value="${kelulusan.alamat}" readonly>
-                        </div>
-                    </div>
-                    
-                    <div style="margin-top: 20px;">
-                        <button type="submit" class="btn btn-primary">Update Data Kelulusan</button>
-                        <button type="button" class="btn btn-secondary" onclick="cancelForm('kelulusan')">Batal</button>
-                    </div>
-                </form>
-            `;
-            container.style.display = 'block';
-        }
-        
-        function updateKelulusan(e, nis) {
-            e.preventDefault();
-            
-            const index = dataKelulusan.findIndex(k => k.nis === nis);
-            if (index !== -1) {
-                dataKelulusan[index] = {
-                    nis: nis,
-                    nama: document.getElementById('editNamaKelulusan').value,
-                    alamat: document.getElementById('editAlamatKelulusan').value,
-                    tanggalKelulusan: document.getElementById('editTanggalKelulusan').value,
-                    generasi: document.getElementById('editGenerasiKelulusan').value,
-                    nomorSertifikat: document.getElementById('editNomorSertifikat').value
-                };
-                
-                saveData();
-                alert('Data kelulusan berhasil diperbarui!');
-                
-                document.getElementById('kelulusanFormContainer').style.display = 'none';
-                renderKelulusanTable();
-            }
-        }
-        
-        function deleteKelulusan(nis) {
-            if (confirm('Apakah Anda yakin ingin menghapus data kelulusan ini?')) {
-                dataKelulusan = dataKelulusan.filter(k => k.nis !== nis);
-                saveData();
-                alert('Data kelulusan berhasil dihapus!');
-                renderKelulusanTable();
-            }
-        }
-        
-        // 7. Pengaturan Functions
-        function loadPengaturan() {
-            contentArea.innerHTML = `
-                <div class="content-header">
-                    <h2 class="content-title">Pengaturan Sistem</h2>
-                    <button class="back-btn" onclick="backToMenu()">
-                        <i class="fas fa-arrow-left"></i> Kembali ke Menu
-                    </button>
-                </div>
-                
-                <div>
-                    <h3>Pengaturan Umum</h3>
-                    <form id="pengaturanForm" onsubmit="simpanPengaturan(event)">
-                        <div class="form-row">
-                            <div class="form-col">
-                                <label for="namaPesantren">Nama Pesantren</label>
-                                <input type="text" id="namaPesantren" class="form-control" value="${pengaturan.namaPesantren}" required>
-                            </div>
-                            <div class="form-col">
-                                <label for="minKehadiran">Minimal Kehadiran untuk Lulus (%)</label>
-                                <input type="number" id="minKehadiran" class="form-control" value="${pengaturan.minKehadiran}" min="0" max="100" required>
-                            </div>
-                        </div>
-                        
-                        <div class="form-row">
-                            <div class="form-col">
-                                <label for="notifikasiEmail">Aktifkan Notifikasi Email</label>
-                                <select id="notifikasiEmail" class="form-control">
-                                    <option value="ya" ${pengaturan.notifikasiEmail === 'ya' ? 'selected' : ''}>Ya</option>
-                                    <option value="tidak" ${pengaturan.notifikasiEmail === 'tidak' ? 'selected' : ''}>Tidak</option>
-                                </select>
-                            </div>
-                        </div>
-                        
-                        <div class="form-row">
-                            <div class="form-col">
-                                <label for="uploadLogo">Upload Logo</label>
-                                <input type="file" id="uploadLogo" class="form-control" accept="image/*" onchange="previewLogo(event)">
-                                <div id="logoPreview" style="margin-top: 10px;">
-                                    ${pengaturan.logo ? `<img src="${pengaturan.logo}" alt="Logo" style="max-width: 200px; max-height: 100px; border-radius: 8px;">` : ''}
+                    <div id="contentArea">
+                        <!-- Dashboard Content -->
+                        <div id="dashboardContent">
+                            <p class="mb-20">Selamat datang di Sistem Absensi Learn English Dayah Futuhul Mu'arif Al-Aziziyyah. Gunakan menu di sebelah kiri untuk mengakses fitur yang tersedia.</p>
+                            
+                            <div class="dashboard-cards">
+                                <div class="card" data-link="guru">
+                                    <div class="card-icon">
+                                        <i class="fas fa-chalkboard-teacher"></i>
+                                    </div>
+                                    <h3>Data Guru</h3>
+                                    <p>Kelola data guru pengajar program Learn English di pesantren.</p>
+                                    <div class="mt-20 text-center">
+                                        <span class="stat-number" id="totalGuru">0</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="card" data-link="santri">
+                                    <div class="card-icon">
+                                        <i class="fas fa-user-graduate"></i>
+                                    </div>
+                                    <h3>Data Santri</h3>
+                                    <p>Kelola data santri yang mengikuti program Learn English.</p>
+                                    <div class="mt-20 text-center">
+                                        <span class="stat-number" id="totalSantri">0</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="card" data-link="room">
+                                    <div class="card-icon">
+                                        <i class="fas fa-door-open"></i>
+                                    </div>
+                                    <h3>Data Room</h3>
+                                    <p>Kelola data ruangan yang digunakan untuk pembelajaran.</p>
+                                    <div class="mt-20 text-center">
+                                        <span class="stat-number" id="totalRoom">0</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="card" data-link="absensi">
+                                    <div class="card-icon">
+                                        <i class="fas fa-clipboard-check"></i>
+                                    </div>
+                                    <h3>Absensi</h3>
+                                    <p>Lakukan pencatatan kehadiran santri dan guru setiap sesi.</p>
+                                    <div class="mt-20 text-center">
+                                        <span class="stat-number" id="totalAbsensi">0</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="card" data-link="laporan">
+                                    <div class="card-icon">
+                                        <i class="fas fa-chart-bar"></i>
+                                    </div>
+                                    <h3>Laporan</h3>
+                                    <p>Lihat dan cetak laporan kehadiran dan statistik pembelajaran.</p>
+                                </div>
+                                
+                                <div class="card" data-link="kelulusan">
+                                    <div class="card-icon">
+                                        <i class="fas fa-award"></i>
+                                    </div>
+                                    <h3>Kelulusan</h3>
+                                    <p>Kelola data kelulusan dan sertifikat santri program Learn English.</p>
+                                    <div class="mt-20 text-center">
+                                        <span class="stat-number" id="totalLulus">0</span>
+                                    </div>
                                 </div>
                             </div>
                         </div>
                         
-                        <div style="margin-top: 20px;">
-                            <button type="submit" class="btn btn-primary">Simpan Pengaturan</button>
+                        <!-- Data Guru Content -->
+                        <div id="guruContent" class="hidden">
+                            <div class="content-header">
+                                <h2><i class="fas fa-chalkboard-teacher"></i> Data Guru</h2>
+                                <button class="action-btn add-btn" id="tambahGuruBtn">
+                                    <i class="fas fa-plus"></i> Tambah Guru Baru
+                                </button>
+                            </div>
+                            
+                            <div class="search-filter">
+                                <div class="search-box">
+                                    <input type="text" id="searchGuru" placeholder="Cari guru berdasarkan NIS, nama, atau jabatan...">
+                                </div>
+                                <div class="filter-box">
+                                    <select id="filterJabatan">
+                                        <option value="">Semua Jabatan</option>
+                                        <option value="Guru Senior">Guru Senior</option>
+                                        <option value="Guru Madya">Guru Madya</option>
+                                        <option value="Guru Junior">Guru Junior</option>
+                                    </select>
+                                    <select id="filterKelasMengajar">
+                                        <option value="">Semua Kelas</option>
+                                        <option value="Beginner">Beginner</option>
+                                        <option value="Intermediate">Intermediate</option>
+                                        <option value="Advanced">Advanced</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="export-print">
+                                <button class="export-btn" id="exportGuru">
+                                    <i class="fas fa-file-export"></i> Export Data
+                                </button>
+                                <button class="print-btn" id="printGuru">
+                                    <i class="fas fa-print"></i> Cetak
+                                </button>
+                            </div>
+                            
+                            <div class="table-container">
+                                <table id="tableGuru" class="display">
+                                    <thead>
+                                        <tr>
+                                            <th>No</th>
+                                            <th>NIS</th>
+                                            <th>Nama</th>
+                                            <th>Jabatan</th>
+                                            <th>Kelas Mengajar</th>
+                                            <th>Alamat</th>
+                                            <th>Aksi</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="guruTableBody">
+                                        <!-- Data akan diisi oleh JavaScript -->
+                                    </tbody>
+                                </table>
+                            </div>
                         </div>
-                    </form>
-                    
-                    <h3 style="margin-top: 40px;">Backup & Restore Data</h3>
-                    <div class="action-buttons">
-                        <button class="btn btn-success" onclick="backupData()">
-                            <i class="fas fa-download"></i> Backup Semua Data
-                        </button>
-                        <button class="btn btn-secondary" onclick="restoreData()">
-                            <i class="fas fa-upload"></i> Restore Data
-                        </button>
+                        
+                        <!-- Data Santri Content -->
+                        <div id="santriContent" class="hidden">
+                            <div class="content-header">
+                                <h2><i class="fas fa-user-graduate"></i> Data Santri</h2>
+                                <button class="action-btn add-btn" id="tambahSantriBtn">
+                                    <i class="fas fa-plus"></i> Tambah Santri Baru
+                                </button>
+                            </div>
+                            
+                            <div class="search-filter">
+                                <div class="search-box">
+                                    <input type="text" id="searchSantri" placeholder="Cari santri berdasarkan NIS, nama, atau kelas...">
+                                </div>
+                                <div class="filter-box">
+                                    <select id="filterKelasSantri">
+                                        <option value="">Semua Kelas</option>
+                                        <option value="Beginner">Beginner</option>
+                                        <option value="Intermediate">Intermediate</option>
+                                        <option value="Advanced">Advanced</option>
+                                    </select>
+                                    <select id="filterJenisKelamin">
+                                        <option value="">Semua Jenis Kelamin</option>
+                                        <option value="Laki-laki">Laki-laki</option>
+                                        <option value="Perempuan">Perempuan</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="export-print">
+                                <button class="export-btn" id="exportSantri">
+                                    <i class="fas fa-file-export"></i> Export Data
+                                </button>
+                                <button class="print-btn" id="printSantri">
+                                    <i class="fas fa-print"></i> Cetak
+                                </button>
+                            </div>
+                            
+                            <div class="table-container">
+                                <table id="tableSantri" class="display">
+                                    <thead>
+                                        <tr>
+                                            <th>No</th>
+                                            <th>NIS</th>
+                                            <th>Nama</th>
+                                            <th>JK</th>
+                                            <th>Kelas</th>
+                                            <th>Alamat</th>
+                                            <th>Aksi</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="santriTableBody">
+                                        <!-- Data akan diisi oleh JavaScript -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        
+                        <!-- Data Room Content -->
+                        <div id="roomContent" class="hidden">
+                            <div class="content-header">
+                                <h2><i class="fas fa-door-open"></i> Data Room</h2>
+                                <button class="action-btn add-btn" id="tambahRoomBtn">
+                                    <i class="fas fa-plus"></i> Tambah Room Baru
+                                </button>
+                            </div>
+                            
+                            <div class="search-filter">
+                                <div class="search-box">
+                                    <input type="text" id="searchRoom" placeholder="Cari room berdasarkan kelas atau nama guru...">
+                                </div>
+                                <div class="filter-box">
+                                    <select id="filterKelasRoom">
+                                        <option value="">Semua Kelas</option>
+                                        <option value="Beginner">Beginner</option>
+                                        <option value="Intermediate">Intermediate</option>
+                                        <option value="Advanced">Advanced</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="export-print">
+                                <button class="export-btn" id="exportRoom">
+                                    <i class="fas fa-file-export"></i> Export Data
+                                </button>
+                                <button class="print-btn" id="printRoom">
+                                    <i class="fas fa-print"></i> Cetak
+                                </button>
+                            </div>
+                            
+                            <div class="table-container">
+                                <table id="tableRoom" class="display">
+                                    <thead>
+                                        <tr>
+                                            <th>No</th>
+                                            <th>Kelas</th>
+                                            <th>Nama Guru</th>
+                                            <th>Jumlah Siswa</th>
+                                            <th>Kapasitas</th>
+                                            <th>Aksi</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="roomTableBody">
+                                        <!-- Data akan diisi oleh JavaScript -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        
+                        <!-- Absensi Content -->
+                        <div id="absensiContent" class="hidden">
+                            <div class="content-header">
+                                <h2><i class="fas fa-clipboard-check"></i> Absensi</h2>
+                                <button class="action-btn add-btn" id="tambahAbsensiBtn">
+                                    <i class="fas fa-plus"></i> Buat Absensi Baru
+                                </button>
+                            </div>
+                            
+                            <div class="search-filter">
+                                <div class="search-box">
+                                    <input type="text" id="searchAbsensi" placeholder="Cari absensi berdasarkan nama atau NIS...">
+                                </div>
+                                <div class="filter-box">
+                                    <select id="filterTanggalAbsensi">
+                                        <option value="">Semua Tanggal</option>
+                                        <!-- Opsi tanggal akan diisi oleh JavaScript -->
+                                    </select>
+                                    <select id="filterSesiAbsensi">
+                                        <option value="">Semua Sesi</option>
+                                        <option value="Pagi (08.00 WIB)">Pagi (08.00 WIB)</option>
+                                        <option value="Malam (20.00 WIB)">Malam (20.00 WIB)</option>
+                                    </select>
+                                    <select id="filterKelasAbsensi">
+                                        <option value="">Semua Kelas</option>
+                                        <option value="Beginner">Beginner</option>
+                                        <option value="Intermediate">Intermediate</option>
+                                        <option value="Advanced">Advanced</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="export-print">
+                                <button class="export-btn" id="exportAbsensi">
+                                    <i class="fas fa-file-export"></i> Export Data
+                                </button>
+                                <button class="print-btn" id="printAbsensi">
+                                    <i class="fas fa-print"></i> Cetak
+                                </button>
+                            </div>
+                            
+                            <div class="table-container">
+                                <table id="tableAbsensi" class="display">
+                                    <thead>
+                                        <tr>
+                                            <th>No</th>
+                                            <th>Tanggal</th>
+                                            <th>Sesi</th>
+                                            <th>NIS</th>
+                                            <th>Nama</th>
+                                            <th>Kelas</th>
+                                            <th>Hadir</th>
+                                            <th>Izin</th>
+                                            <th>Alpa</th>
+                                            <th>Sakit</th>
+                                            <th>Aksi</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="absensiTableBody">
+                                        <!-- Data akan diisi oleh JavaScript -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        
+                        <!-- Laporan Content -->
+                        <div id="laporanContent" class="hidden">
+                            <div class="content-header">
+                                <h2><i class="fas fa-chart-bar"></i> Laporan</h2>
+                            </div>
+                            
+                            <div class="search-filter">
+                                <div class="search-box">
+                                    <input type="text" id="searchLaporan" placeholder="Cari laporan berdasarkan nama atau kelas...">
+                                </div>
+                                <div class="filter-box">
+                                    <select id="filterBulanLaporan">
+                                        <option value="">Semua Bulan</option>
+                                        <option value="01">Januari</option>
+                                        <option value="02">Februari</option>
+                                        <option value="03">Maret</option>
+                                        <option value="04">April</option>
+                                        <option value="05">Mei</option>
+                                        <option value="06">Juni</option>
+                                        <option value="07">Juli</option>
+                                        <option value="08">Agustus</option>
+                                        <option value="09">September</option>
+                                        <option value="10">Oktober</option>
+                                        <option value="11">November</option>
+                                        <option value="12">Desember</option>
+                                    </select>
+                                    <select id="filterTahunLaporan">
+                                        <option value="">Semua Tahun</option>
+                                        <option value="2023">2023</option>
+                                        <option value="2024">2024</option>
+                                    </select>
+                                    <select id="filterKelasLaporan">
+                                        <option value="">Semua Kelas</option>
+                                        <option value="Beginner">Beginner</option>
+                                        <option value="Intermediate">Intermediate</option>
+                                        <option value="Advanced">Advanced</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="export-print">
+                                <button class="export-btn" id="exportLaporan">
+                                    <i class="fas fa-file-export"></i> Export Data
+                                </button>
+                                <button class="print-btn" id="printLaporan">
+                                    <i class="fas fa-print"></i> Cetak
+                                </button>
+                            </div>
+                            
+                            <div class="table-container">
+                                <table id="tableLaporan" class="display">
+                                    <thead>
+                                        <tr>
+                                            <th>No</th>
+                                            <th>Bulan</th>
+                                            <th>Kelas</th>
+                                            <th>Jumlah Santri</th>
+                                            <th>Hadir (%)</th>
+                                            <th>Izin (%)</th>
+                                            <th>Alpa (%)</th>
+                                            <th>Sakit (%)</th>
+                                            <th>Rata-rata Kehadiran</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="laporanTableBody">
+                                        <!-- Data akan diisi oleh JavaScript -->
+                                    </tbody>
+                                </table>
+                            </div>
+                            
+                            <div class="chart-container">
+                                <canvas id="chartLaporan"></canvas>
+                            </div>
+                        </div>
+                        
+                        <!-- Kelulusan Content -->
+                        <div id="kelulusanContent" class="hidden">
+                            <div class="content-header">
+                                <h2><i class="fas fa-award"></i> Kelulusan</h2>
+                                <button class="action-btn add-btn" id="tambahKelulusanBtn">
+                                    <i class="fas fa-plus"></i> Tambah Kelulusan
+                                </button>
+                            </div>
+                            
+                            <div class="search-filter">
+                                <div class="search-box">
+                                    <input type="text" id="searchKelulusan" placeholder="Cari berdasarkan NIS, nama, atau nomor sertifikat...">
+                                </div>
+                                <div class="filter-box">
+                                    <select id="filterGenerasi">
+                                        <option value="">Semua Generasi</option>
+                                        <option value="2022">2022</option>
+                                        <option value="2023">2023</option>
+                                        <option value="2024">2024</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="export-print">
+                                <button class="export-btn" id="exportKelulusan">
+                                    <i class="fas fa-file-export"></i> Export Data
+                                </button>
+                                <button class="print-btn" id="printKelulusan">
+                                    <i class="fas fa-print"></i> Cetak
+                                </button>
+                            </div>
+                            
+                            <div class="table-container">
+                                <table id="tableKelulusan" class="display">
+                                    <thead>
+                                        <tr>
+                                            <th>No</th>
+                                            <th>NIS</th>
+                                            <th>Nama</th>
+                                            <th>Alamat</th>
+                                            <th>Tanggal Kelulusan</th>
+                                            <th>Generasi</th>
+                                            <th>No. Sertifikat</th>
+                                            <th>Aksi</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="kelulusanTableBody">
+                                        <!-- Data akan diisi oleh JavaScript -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        
+                        <!-- Pengaturan Content -->
+                        <div id="pengaturanContent" class="hidden">
+                            <div class="content-header">
+                                <h2><i class="fas fa-cog"></i> Pengaturan</h2>
+                            </div>
+                            
+                            <div class="form-container">
+                                <h3>Upload Logo</h3>
+                                <form id="formLogo">
+                                    <div class="form-group">
+                                        <label for="logoUpload">Unggah Logo Baru</label>
+                                        <input type="file" id="logoUpload" accept="image/*">
+                                        <p class="mt-20">Format yang didukung: JPG, PNG, GIF. Maksimal ukuran: 2MB.</p>
+                                    </div>
+                                    
+                                    <button type="submit" class="login-btn">
+                                        <i class="fas fa-upload"></i> Upload Logo
+                                    </button>
+                                </form>
+                            </div>
+                            
+                            <div class="form-container mt-20">
+                                <h3>Pengaturan Akun</h3>
+                                <form id="formAkun">
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label for="usernameSetting">Username</label>
+                                            <input type="text" id="usernameSetting" value="bidangpendidikanfma" readonly>
+                                        </div>
+                                        
+                                        <div class="form-group">
+                                            <label for="passwordBaru">Password Baru</label>
+                                            <input type="password" id="passwordBaru" placeholder="Masukkan password baru">
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label for="konfirmasiPassword">Konfirmasi Password</label>
+                                            <input type="password" id="konfirmasiPassword" placeholder="Konfirmasi password baru">
+                                        </div>
+                                    </div>
+                                    
+                                    <button type="submit" class="login-btn">
+                                        <i class="fas fa-save"></i> Simpan Perubahan
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
                     </div>
-                    
-                    <h3 style="margin-top: 40px;">Reset Data</h3>
-                    <div>
-                        <button class="btn btn-danger" onclick="resetData()">
-                            <i class="fas fa-trash"></i> Reset Semua Data
-                        </button>
-                        <p style="color: #666; margin-top: 10px; font-size: 0.9rem;">
-                            <i class="fas fa-exclamation-triangle"></i> Peringatan: Tindakan ini akan menghapus semua data dan tidak dapat dikembalikan.
-                        </p>
+                </main>
+            </div>
+            
+            <div class="footer">
+                &copy; 2023 Dayah Futuhul Mu'arif Al-Aziziyyah - Bidang Pendidikan FMA | Sistem Absensi Learn English
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal untuk Tambah/Edit Data -->
+    <div id="modalGuru" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalGuruTitle">Tambah Guru Baru</h3>
+                <button class="close-modal" id="closeModalGuru">&times;</button>
+            </div>
+            <form id="formModalGuru">
+                <input type="hidden" id="guruId">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="modalNis">NIS</label>
+                        <input type="text" id="modalNis" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="modalNamaGuru">Nama Lengkap</label>
+                        <input type="text" id="modalNamaGuru" required>
                     </div>
                 </div>
-            `;
-        }
-        
-        function simpanPengaturan(e) {
-            e.preventDefault();
-            
-            pengaturan.namaPesantren = document.getElementById('namaPesantren').value;
-            pengaturan.minKehadiran = parseInt(document.getElementById('minKehadiran').value);
-            pengaturan.notifikasiEmail = document.getElementById('notifikasiEmail').value;
-            
-            saveData();
-            initPengaturan();
-            alert('Pengaturan berhasil disimpan!');
-        }
-        
-        function previewLogo(event) {
-            const file = event.target.files[0];
-            if (!file) return;
-            
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                const logoPreview = document.getElementById('logoPreview');
-                logoPreview.innerHTML = `<img src="${e.target.result}" alt="Logo" style="max-width: 200px; max-height: 100px; border-radius: 8px;">`;
-                
-                // Simpan logo sebagai data URL
-                pengaturan.logo = e.target.result;
-                saveData();
-                initPengaturan();
-            };
-            reader.readAsDataURL(file);
-        }
-        
-        // Utility Functions
-        function cancelForm(type) {
-            document.getElementById(`${type}FormContainer`).style.display = 'none';
-        }
-        
-        function searchData(type) {
-            const searchTerm = document.getElementById(`search${capitalizeFirstLetter(type)}`).value.toLowerCase();
-            
-            switch(type) {
-                case 'guru':
-                    const filteredGuru = dataGuru.filter(guru => 
-                        guru.nis.toLowerCase().includes(searchTerm) ||
-                        guru.nama.toLowerCase().includes(searchTerm) ||
-                        guru.jabatan.toLowerCase().includes(searchTerm) ||
-                        guru.kelasMengajar.toLowerCase().includes(searchTerm) ||
-                        guru.alamat.toLowerCase().includes(searchTerm)
-                    );
-                    
-                    renderFilteredTable('guruTableBody', filteredGuru.map(guru => `
-                        <tr>
-                            <td>${guru.nis}</td>
-                            <td>${guru.nama}</td>
-                            <td>${guru.jabatan}</td>
-                            <td>${guru.kelasMengajar}</td>
-                            <td>${guru.alamat}</td>
-                            <td>
-                                <button class="btn btn-secondary" onclick="editGuru(${guru.id})">
-                                    <i class="fas fa-edit"></i> Edit
-                                </button>
-                                <button class="btn btn-danger" onclick="deleteGuru(${guru.id})">
-                                    <i class="fas fa-trash"></i> Hapus
-                                </button>
-                            </td>
-                        </tr>
-                    `));
-                    break;
-                    
-                case 'santri':
-                    const filteredSantri = dataSantri.filter(santri => 
-                        santri.nis.toLowerCase().includes(searchTerm) ||
-                        santri.nama.toLowerCase().includes(searchTerm) ||
-                        santri.kelas.toLowerCase().includes(searchTerm) ||
-                        santri.alamat.toLowerCase().includes(searchTerm)
-                    );
-                    
-                    renderFilteredTable('santriTableBody', filteredSantri.map(santri => `
-                        <tr>
-                            <td>${santri.nis}</td>
-                            <td>${santri.nama}</td>
-                            <td>${santri.jk === 'L' ? 'Laki-laki' : 'Perempuan'}</td>
-                            <td>${santri.kelas}</td>
-                            <td>${santri.alamat}</td>
-                            <td>
-                                <button class="btn btn-secondary" onclick="viewDetailSantri(${santri.id})">
-                                    <i class="fas fa-eye"></i> Detail
-                                </button>
-                                <button class="btn btn-secondary" onclick="editSantri(${santri.id})">
-                                    <i class="fas fa-edit"></i> Edit
-                                </button>
-                                <button class="btn btn-danger" onclick="deleteSantri(${santri.id})">
-                                    <i class="fas fa-trash"></i> Hapus
-                                </button>
-                            </td>
-                        </tr>
-                    `));
-                    break;
-                    
-                case 'room':
-                    const filteredRoom = dataRoom.filter(room => 
-                        room.kelas.toLowerCase().includes(searchTerm) ||
-                        room.namaGuru.toLowerCase().includes(searchTerm)
-                    );
-                    
-                    renderFilteredTable('roomTableBody', filteredRoom.map(room => `
-                        <tr>
-                            <td>${room.kelas}</td>
-                            <td>${room.namaGuru}</td>
-                            <td>${room.jumlahSiswa}</td>
-                            <td>
-                                <button class="btn btn-secondary" onclick="viewDetailRoom(${room.id})">
-                                    <i class="fas fa-eye"></i> Detail
-                                </button>
-                                <button class="btn btn-secondary" onclick="editRoom(${room.id})">
-                                    <i class="fas fa-edit"></i> Edit
-                                </button>
-                                <button class="btn btn-danger" onclick="deleteRoom(${room.id})">
-                                    <i class="fas fa-trash"></i> Hapus
-                                </button>
-                            </td>
-                        </tr>
-                    `));
-                    break;
-                    
-                case 'kelulusan':
-                    const filteredKelulusan = dataKelulusan.filter(kelulusan => 
-                        kelulusan.nis.toLowerCase().includes(searchTerm) ||
-                        kelulusan.nama.toLowerCase().includes(searchTerm) ||
-                        kelulusan.generasi.toLowerCase().includes(searchTerm) ||
-                        kelulusan.nomorSertifikat.toLowerCase().includes(searchTerm)
-                    );
-                    
-                    renderFilteredTable('kelulusanTableBody', filteredKelulusan.map(kelulusan => `
-                        <tr>
-                            <td>${kelulusan.nis}</td>
-                            <td>${kelulusan.nama}</td>
-                            <td>${kelulusan.alamat}</td>
-                            <td>${kelulusan.tanggalKelulusan}</td>
-                            <td>${kelulusan.generasi}</td>
-                            <td>${kelulusan.nomorSertifikat}</td>
-                            <td>
-                                <button class="btn btn-secondary" onclick="editKelulusan('${kelulusan.nis}')">
-                                    <i class="fas fa-edit"></i> Edit
-                                </button>
-                                <button class="btn btn-danger" onclick="deleteKelulusan('${kelulusan.nis}')">
-                                    <i class="fas fa-trash"></i> Hapus
-                                </button>
-                            </td>
-                        </tr>
-                    `));
-                    break;
-            }
-        }
-        
-        function renderFilteredTable(tableBodyId, rows) {
-            const tableBody = document.getElementById(tableBodyId);
-            tableBody.innerHTML = rows.join('');
-        }
-        
-        function capitalizeFirstLetter(string) {
-            return string.charAt(0).toUpperCase() + string.slice(1);
-        }
-        
-        function exportData(type) {
-            let dataToExport;
-            let filename;
-            
-            switch(type) {
-                case 'guru':
-                    dataToExport = dataGuru;
-                    filename = 'data-guru-pesantren.json';
-                    break;
-                case 'santri':
-                    dataToExport = dataSantri;
-                    filename = 'data-santri-pesantren.json';
-                    break;
-                case 'room':
-                    dataToExport = dataRoom;
-                    filename = 'data-room-pesantren.json';
-                    break;
-                case 'absensi':
-                    dataToExport = dataAbsensi;
-                    filename = 'data-absensi-pesantren.json';
-                    break;
-                case 'kelulusan':
-                    dataToExport = dataKelulusan;
-                    filename = 'data-kelulusan-pesantren.json';
-                    break;
-                case 'laporan':
-                    // Buat laporan dari data absensi
-                    const filterBulan = document.getElementById('filterBulanLaporan').value;
-                    const [tahun, bulan] = filterBulan.split('-');
-                    
-                    const laporanData = dataSantri.map(santri => {
-                        const absensiSantri = dataAbsensi.filter(a => {
-                            if (a.nis !== santri.nis) return false;
-                            
-                            const absensiDate = new Date(a.tanggal);
-                            const absensiTahun = absensiDate.getFullYear();
-                            const absensiBulan = absensiDate.getMonth() + 1;
-                            
-                            return absensiTahun == tahun && absensiBulan == bulan;
-                        });
-                        
-                        const hadir = absensiSantri.filter(a => a.status === 'Hadir').length;
-                        const izin = absensiSantri.filter(a => a.status === 'Izin').length;
-                        const sakit = absensiSantri.filter(a => a.status === 'Sakit').length;
-                        const alpa = absensiSantri.filter(a => a.status === 'Alpa').length;
-                        const total = absensiSantri.length;
-                        const persentase = total > 0 ? Math.round((hadir / total) * 100) : 0;
-                        
-                        return {
-                            nis: santri.nis,
-                            nama: santri.nama,
-                            kelas: santri.kelas,
-                            hadir: hadir,
-                            izin: izin,
-                            sakit: sakit,
-                            alpa: alpa,
-                            persentase: persentase,
-                            bulan: filterBulan
-                        };
-                    });
-                    
-                    dataToExport = laporanData;
-                    filename = `laporan-absensi-${filterBulan}.json`;
-                    break;
-            }
-            
-            const dataStr = JSON.stringify(dataToExport, null, 2);
-            const dataUri = 'data:application/json;charset=utf-8,'+ encodeURIComponent(dataStr);
-            
-            const linkElement = document.createElement('a');
-            linkElement.setAttribute('href', dataUri);
-            linkElement.setAttribute('download', filename);
-            linkElement.click();
-            
-            alert(`Data ${type} berhasil diexport!`);
-        }
-        
-        function cetakData(type) {
-            window.print();
-        }
-        
-        function backupData() {
-            const allData = {
-                dataGuru: dataGuru,
-                dataSantri: dataSantri,
-                dataRoom: dataRoom,
-                dataAbsensi: dataAbsensi,
-                dataKelulusan: dataKelulusan,
-                pengaturan: pengaturan,
-                backupDate: new Date().toISOString()
-            };
-            
-            const dataStr = JSON.stringify(allData, null, 2);
-            const dataUri = 'data:application/json;charset=utf-8,'+ encodeURIComponent(dataStr);
-            
-            const exportFileDefaultName = `backup-pesantren-${new Date().toISOString().slice(0,10)}.json`;
-            
-            const linkElement = document.createElement('a');
-            linkElement.setAttribute('href', dataUri);
-            linkElement.setAttribute('download', exportFileDefaultName);
-            linkElement.click();
-            
-            alert('Backup data berhasil!');
-        }
-        
-        function restoreData() {
-            const input = document.createElement('input');
-            input.type = 'file';
-            input.accept = '.json';
-            
-            input.onchange = function(e) {
-                const file = e.target.files[0];
-                const reader = new FileReader();
-                
-                reader.onload = function(e) {
-                    try {
-                        const backupData = JSON.parse(e.target.result);
-                        
-                        if (confirm('Apakah Anda yakin ingin restore data? Data saat ini akan diganti.')) {
-                            // Restore data
-                            if (backupData.dataGuru) dataGuru = backupData.dataGuru;
-                            if (backupData.dataSantri) dataSantri = backupData.dataSantri;
-                            if (backupData.dataRoom) dataRoom = backupData.dataRoom;
-                            if (backupData.dataAbsensi) dataAbsensi = backupData.dataAbsensi;
-                            if (backupData.dataKelulusan) dataKelulusan = backupData.dataKelulusan;
-                            if (backupData.pengaturan) pengaturan = backupData.pengaturan;
-                            
-                            saveData();
-                            initPengaturan();
-                            alert('Data berhasil di-restore!');
-                            
-                            // Reload halaman yang sedang aktif
-                            const activeMenu = document.querySelector('.content-title');
-                            if (activeMenu) {
-                                switch(activeMenu.textContent) {
-                                    case 'Data Guru': loadDataGuru(); break;
-                                    case 'Data Santri': loadDataSantri(); break;
-                                    case 'Data Room/Kelas': loadDataRoom(); break;
-                                    case 'Absensi Santri': loadAbsensi(); break;
-                                    case 'Data Kelulusan Santri': loadKelulusan(); break;
-                                    case 'Laporan Absensi': loadLaporan(); break;
-                                    case 'Pengaturan Sistem': loadPengaturan(); break;
-                                }
-                            }
-                        }
-                    } catch (error) {
-                        alert('Error membaca file backup: ' + error.message);
-                    }
-                };
-                
-                reader.readAsText(file);
-            };
-            
-            input.click();
-        }
-        
-        function resetData() {
-            if (confirm('PERINGATAN: Ini akan menghapus SEMUA data yang ada. Tindakan ini tidak dapat dibatalkan. Apakah Anda yakin?')) {
-                if (confirm('Sangat yakin? Semua data akan hilang permanen.')) {
-                    // Reset semua data
-                    dataGuru = [];
-                    dataSantri = [];
-                    dataRoom = [];
-                    dataAbsensi = [];
-                    dataKelulusan = [];
-                    
-                    // Reset pengaturan kecuali nama pesantren
-                    pengaturan = {
-                        namaPesantren: pengaturan.namaPesantren,
-                        minKehadiran: 75,
-                        notifikasiEmail: "tidak",
-                        logo: pengaturan.logo
-                    };
-                    
-                    saveData();
-                    initPengaturan();
-                    alert('Semua data telah direset!');
-                    
-                    // Kembali ke menu utama
-                    backToMenu();
-                }
-            }
-        }
-        
-        // Initialize
-        updateDateTime();
-        initPengaturan();
-    </script>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="modalJabatan">Jabatan</label>
+                        <select id="modalJabatan" required>
+                            <option value="">Pilih Jabatan</option>
+                            <option value="Guru Senior">Guru Senior</option>
+                            <option value="Guru Madya">Guru Madya</option>
+                            <option value="Guru Junior">Guru Junior</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="modalKelasMengajar">Kelas Mengajar</label>
+                        <select id="modalKelasMengajar" required>
+                            <option value="">Pilih Kelas</option>
+                            <option value="Beginner">Beginner</option>
+                            <option value="Intermediate">Intermediate</option>
+                            <option value="Advanced">Advanced</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="modalAlamatGuru">Alamat</label>
+                        <textarea id="modalAlamatGuru" rows="3" required></textarea>
+                    </div>
+                </div>
+                <button type="submit" class="login-btn">Simpan</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal untuk Tambah/Edit Santri -->
+    <div id="modalSantri" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalSantriTitle">Tambah Santri Baru</h3>
+                <button class="close-modal" id="closeModalSantri">&times;</button>
+            </div>
+            <form id="formModalSantri">
+                <input type="hidden" id="santriId">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="modalNisSantri">NIS</label>
+                        <input type="text" id="modalNisSantri" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="modalNamaSantri">Nama Lengkap</label>
+                        <input type="text" id="modalNamaSantri" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="modalJenisKelamin">Jenis Kelamin</label>
+                        <select id="modalJenisKelamin" required>
+                            <option value="">Pilih Jenis Kelamin</option>
+                            <option value="Laki-laki">Laki-laki</option>
+                            <option value="Perempuan">Perempuan</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="modalKelasSantri">Kelas</label>
+                        <select id="modalKelasSantri" required>
+                            <option value="">Pilih Kelas</option>
+                            <option value="Beginner">Beginner</option>
+                            <option value="Intermediate">Intermediate</option>
+                            <option value="Advanced">Advanced</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="modalAlamatSantri">Alamat</label>
+                        <textarea id="modalAlamatSantri" rows="3" required></textarea>
+                    </div>
+                </div>
+                <button type="submit" class="login-btn">Simpan</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal untuk Tambah/Edit Room -->
+    <div id="modalRoom" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalRoomTitle">Tambah Room Baru</h3>
+                <button class="close-modal" id="closeModalRoom">&times;</button>
+            </div>
+            <form id="formModalRoom">
+                <input type="hidden" id="roomId">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="modalKelasRoom">Kelas</label>
+                        <select id="modalKelasRoom" required>
+                            <option value="">Pilih Kelas</option>
+                            <option value="Beginner">Beginner</option>
+                            <option value="Intermediate">Intermediate</option>
+                            <option value="Advanced">Advanced</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="modalNamaGuruRoom">Nama Guru</label>
+                        <select id="modalNamaGuruRoom" required>
+                            <option value="">Pilih Guru</option>
+                            <!-- Opsi akan diisi oleh JavaScript -->
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="modalKapasitasRoom">Kapasitas</label>
+                        <input type="number" id="modalKapasitasRoom" min="1" max="50" value="25" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="modalJumlahSiswa">Jumlah Siswa</label>
+                        <input type="number" id="modalJumlahSiswa" min="0" max="50" value="0" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="modalTambahkanSiswa">Tambahkan Siswa ke Room (Pilih Nama)</label>
+                        <select id="modalTambahkanSiswa" multiple>
+                            <!-- Opsi akan diisi oleh JavaScript -->
+                        </select>
+                        <small>Tekan Ctrl/Cmd untuk memilih lebih dari satu siswa</small>
+                    </div>
+                </div>
+                <button type="submit" class="login-btn">Simpan</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal untuk Tambah/Edit Kelulusan -->
+    <div id="modalKelulusan" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalKelulusanTitle">Tambah Kelulusan</h3>
+                <button class="close-modal" id="closeModalKelulusan">&times;</button>
+            </div>
+            <form id="formModalKelulusan">
+                <input type="hidden" id="kelulusanId">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="modalPilihSantri">Pilih Santri</label>
+                        <select id="modalPilihSantri" required>
+                            <option value="">Pilih Santri</option>
+                            <!-- Opsi akan diisi oleh JavaScript -->
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="modalTanggalKelulusan">Tanggal Kelulusan</label>
+                        <input type="date" id="modalTanggalKelulusan" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="modalGenerasi">Generasi</label>
+                        <input type="text" id="modalGenerasi" placeholder="Contoh: 2023" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="modalNoSertifikat">No. Sertifikat</label>
+                        <input type="text" id="modalNoSertifikat" placeholder="Contoh: CERT-2023-001" required>
+                    </div>
+                </div>
+                <button type="submit" class="login-btn">Simpan</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal untuk Absensi -->
+    <div id="modalAbsensi" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalAbsensiTitle">Buat Absensi Baru</h3>
+                <button class="close-modal" id="closeModalAbsensi">&times;</button>
+            </div>
+            <form id="formModalAbsensi">
+                <input type="hidden" id="absensiId">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="modalTanggalAbsensi">Tanggal</label>
+                        <input type="date" id="modalTanggalAbsensi" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="modalSesiAbsensi">Sesi</label>
+                        <select id="modalSesiAbsensi" required>
+                            <option value="">Pilih Sesi</option>
+                            <option value="Pagi (08.00 WIB)">Pagi (08.00 WIB)</option>
+                            <option value="Malam (20.00 WIB)">Malam (20.00 WIB)</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="modalKelasAbsensi">Kelas</label>
+                        <select id="modalKelasAbsensi" required>
+                            <option value="">Pilih Kelas</option>
+                            <option value="Beginner">Beginner</option>
+                            <option value="Intermediate">Intermediate</option>
+                            <option value="Advanced">Advanced</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="modalGuruAbsensi">Guru Pengajar</label>
+                        <select id="modalGuruAbsensi" required>
+                            <option value="">Pilih Guru</option>
+                            <!-- Opsi akan diisi oleh JavaScript -->
+                        </select>
+                    </div>
+                </div>
+                <div id="daftarSantriAbsensi">
+                    <!-- Daftar santri akan ditampilkan di sini -->
+                </div>
+                <button type="submit" class="login-btn">Simpan Absensi</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Script untuk library eksternal -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.4/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Script aplikasi -->
+    <script src="app.js"></script>
 </body>
 </html>
